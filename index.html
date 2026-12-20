@@ -25,8 +25,59 @@
   <!-- Thin bar at the top that fills as the page scrolls -->
   <div class="progress-bar" aria-hidden="true"></div>
 
-  <!-- Space background: nebula glow and two layers of drifting stars -->
-  <div class="space-bg" aria-hidden="true"></div>
+  <!-- Space background: nebula glow, star stream, constellations and drifting stars -->
+  <div class="space-bg" aria-hidden="true">
+    <div class="star-stream"></div>
+
+    <!-- Constellations: thin lines join stars that twinkle -->
+    <svg class="bg-constellations" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- Top right, around the hero planet -->
+      <g>
+        <path d="M820,210 L920,130 L1040,105 L1150,150 L1220,240 L1170,340 L1060,380" />
+        <path d="M1040,105 L1120,50" />
+        <path d="M1150,150 L1290,120 L1330,200" />
+        <path d="M1060,380 L980,440" />
+        <circle cx="820" cy="210" r="2.2" />
+        <circle cx="920" cy="130" r="2.6" />
+        <circle cx="1040" cy="105" r="3.4" class="c-bright" />
+        <circle cx="1150" cy="150" r="2.2" />
+        <circle cx="1220" cy="240" r="2.6" />
+        <circle cx="1170" cy="340" r="2.2" />
+        <circle cx="1060" cy="380" r="2.4" />
+        <circle cx="1120" cy="50" r="2" />
+        <circle cx="1290" cy="120" r="2.4" />
+        <circle cx="1330" cy="200" r="2" />
+        <circle cx="980" cy="440" r="2" />
+      </g>
+      <!-- Left side -->
+      <g>
+        <path d="M70,520 L150,470 L240,500 L270,580 L200,640 L110,620 L70,520" />
+        <path d="M240,500 L320,450 L360,520" />
+        <path d="M200,640 L230,720" />
+        <circle cx="70" cy="520" r="2.2" />
+        <circle cx="150" cy="470" r="2.6" />
+        <circle cx="240" cy="500" r="3" class="c-bright" />
+        <circle cx="270" cy="580" r="2.2" />
+        <circle cx="200" cy="640" r="2.4" />
+        <circle cx="110" cy="620" r="2" />
+        <circle cx="320" cy="450" r="2.2" />
+        <circle cx="360" cy="520" r="2" />
+        <circle cx="230" cy="720" r="2" />
+      </g>
+      <!-- Bottom right -->
+      <g>
+        <path d="M1080,620 L1170,580 L1260,620 L1300,700 L1230,760 L1140,740 L1080,620" />
+        <path d="M1260,620 L1340,560" />
+        <circle cx="1080" cy="620" r="2.2" />
+        <circle cx="1170" cy="580" r="2.6" />
+        <circle cx="1260" cy="620" r="3" class="c-bright" />
+        <circle cx="1300" cy="700" r="2.2" />
+        <circle cx="1230" cy="760" r="2.4" />
+        <circle cx="1140" cy="740" r="2" />
+        <circle cx="1340" cy="560" r="2.2" />
+      </g>
+    </svg>
+  </div>
 
   <!-- =========================================================================
        NAVIGATION BAR
@@ -65,6 +116,8 @@
       <div class="container hero-grid">
 
         <div class="hero-text">
+          <p class="system-line"><span class="sys-mark">&#9635;</span> Star Stream &#183; Constellations are watching</p>
+
           <p class="hero-badge"><span class="dot"></span> 1st year B.Tech CSE student at NST</p>
 
           <h1>B.V.M <span class="gradient-text">Aarush Raj</span></h1>
@@ -103,7 +156,7 @@
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#10022; 01 — About</p>
+          <p class="section-label">&#9672; Episode 01 // About</p>
           <h2 class="section-title">A builder who learns by doing</h2>
           <p class="section-lead">
             I turn ideas into working systems — from a simple concept to a product that solves a real problem.
@@ -165,7 +218,7 @@
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#10022; 02 — Education</p>
+          <p class="section-label">&#9672; Episode 02 // Education</p>
           <h2 class="section-title">Education timeline</h2>
         </header>
 
@@ -218,7 +271,7 @@
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#10022; 03 — Projects and hackathons</p>
+          <p class="section-label">&#9672; Episode 03 // Projects and hackathons</p>
           <h2 class="section-title">Things I have built</h2>
         </header>
 
@@ -303,7 +356,7 @@
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#10022; 04 — Skills</p>
+          <p class="section-label">&#9672; Episode 04 // Skills</p>
           <h2 class="section-title">Skills and tools</h2>
         </header>
 
@@ -376,7 +429,7 @@
       <div class="container contact">
 
         <header class="section-head">
-          <p class="section-label">&#10022; 05 — Contact</p>
+          <p class="section-label">&#9672; Episode 05 // Contact</p>
           <h2 class="section-title">Let's build something together</h2>
           <p class="section-lead">
             Open to internships, hackathon teams and collaborations in AI, robotics and web development.
