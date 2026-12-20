@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05060f">
   <meta name="description"
-    content="Portfolio of B.V.M Aarush Raj — 1st year B.Tech CSE student at NST. Work in AI, robotics, web development and hackathons.">
+    content="Portfolio of B.V.M Aarush Raj — 1st year B.Tech CSE student at NST. Projects in AI, robotics, web development and hackathons.">
   <title>B.V.M Aarush Raj | Portfolio</title>
 
   <!-- Fonts: Space Grotesk (headings), Plus Jakarta Sans (body), JetBrains Mono (labels) -->
@@ -24,6 +25,9 @@
   <!-- Thin bar at the top that fills as the page scrolls -->
   <div class="progress-bar" aria-hidden="true"></div>
 
+  <!-- Space background: nebula glow and two layers of drifting stars -->
+  <div class="space-bg" aria-hidden="true"></div>
+
   <!-- =========================================================================
        NAVIGATION BAR
        ========================================================================= -->
@@ -38,7 +42,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#education">Education</a>
-        <a href="#hackathons">Hackathons</a>
+        <a href="#hackathons">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -55,25 +59,38 @@
   <main>
 
     <!-- =========================================================================
-         HERO — name, role, short intro
+         HERO — name, role, short intro, and an orbiting planet
          ========================================================================= -->
     <section id="top" class="hero">
-      <div class="container">
+      <div class="container hero-grid">
 
-        <p class="hero-badge"><span class="dot"></span> 1st year B.Tech CSE student at NST</p>
+        <div class="hero-text">
+          <p class="hero-badge"><span class="dot"></span> 1st year B.Tech CSE student at NST</p>
 
-        <h1>B.V.M <span class="gradient-text">Aarush Raj</span></h1>
+          <h1>B.V.M <span class="gradient-text">Aarush Raj</span></h1>
 
-        <p class="hero-tagline">Turning curiosity into code and ideas into impact.</p>
+          <p class="hero-tagline">Turning curiosity into code and ideas into impact.</p>
 
-        <p class="hero-bio">
-          I build things at the intersection of technology, AI and creative problem-solving.
-          Always learning, always shipping.
-        </p>
+          <p class="hero-bio">
+            I build things at the intersection of technology, AI and creative problem-solving.
+            Always learning, always shipping.
+          </p>
 
-        <div class="hero-buttons">
-          <a href="#hackathons" class="btn btn-primary">View my work</a>
-          <a href="mailto:aarushraj15618@gmail.com" class="btn btn-secondary">Get in touch</a>
+          <div class="hero-buttons">
+            <a href="#hackathons" class="btn btn-primary">View my work</a>
+            <a href="mailto:aarushraj15618@gmail.com" class="btn btn-secondary">Get in touch</a>
+          </div>
+        </div>
+
+        <!-- Decorative space scene: planet, ring, orbiting moon and a shooting star -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit">
+            <span class="orbit-moon"></span>
+          </div>
+          <div class="planet">
+            <span class="planet-ring"></span>
+          </div>
+          <span class="shooting-star"></span>
         </div>
 
       </div>
@@ -85,45 +102,55 @@
     <section id="about" class="section">
       <div class="container">
 
-        <p class="section-label">01 — About</p>
-        <h2 class="section-title">A builder who learns by doing</h2>
+        <header class="section-head">
+          <p class="section-label">&#10022; 01 — About</p>
+          <h2 class="section-title">A builder who learns by doing</h2>
+          <p class="section-lead">
+            I turn ideas into working systems — from a simple concept to a product that solves a real problem.
+          </p>
+        </header>
 
         <div class="about-grid">
 
-          <div class="about-text">
+          <div class="about-text reveal">
             <p>
-              Modern software and robotics demand adaptability. My approach combines technical depth with
-              rapid prototyping: I move from an abstract idea to a working system that solves a real problem.
+              I am most interested in Forward Deployed Engineering: working close to the real problem and
+              building products from zero to one.
             </p>
-            <p>
-              I am most interested in Forward Deployed Engineering — working close to the real problem,
-              turning unclear requirements into working software, and building products from zero to one.
-            </p>
+
+            <details class="more-card">
+              <summary>More about my approach</summary>
+              <div class="more-body">
+                <p>
+                  Modern software and robotics demand adaptability. My approach combines technical depth with
+                  rapid prototyping, so I can move from an abstract idea to a working system fast.
+                </p>
+                <p>
+                  Along the way I care about clear requirements, simple design and software that keeps
+                  working after the first demo.
+                </p>
+              </div>
+            </details>
           </div>
 
           <div class="focus-cards">
-
-            <article class="card">
+            <article class="card reveal">
               <span class="card-num">01</span>
               <h3>Autonomous Drone Systems</h3>
-              <p>Designing multi-agent aerial and ground search systems that coordinate during search and rescue
-                missions.</p>
+              <p>Multi-agent aerial and ground search systems for rescue missions.</p>
             </article>
 
-            <article class="card">
+            <article class="card reveal">
               <span class="card-num">02</span>
               <h3>Forward Deployed Engineering</h3>
-              <p>Working close to the frontline problem and turning complex real-world requirements into
-                functional software.</p>
+              <p>Turning real-world requirements into functional software.</p>
             </article>
 
-            <article class="card">
+            <article class="card reveal">
               <span class="card-num">03</span>
               <h3>Zero-to-One Products</h3>
-              <p>Building resilient products from the ground up: user needs, distribution and technical
-                scalability.</p>
+              <p>Building resilient products from the ground up.</p>
             </article>
-
           </div>
 
         </div>
@@ -137,12 +164,14 @@
     <section id="education" class="section">
       <div class="container">
 
-        <p class="section-label">02 — Education</p>
-        <h2 class="section-title">Education timeline</h2>
+        <header class="section-head">
+          <p class="section-label">&#10022; 02 — Education</p>
+          <h2 class="section-title">Education timeline</h2>
+        </header>
 
         <ol class="timeline">
 
-          <li class="timeline-item">
+          <li class="timeline-item reveal">
             <span class="timeline-dot" aria-hidden="true"></span>
             <article class="card edu-card">
               <div class="edu-meta">
@@ -153,7 +182,7 @@
             </article>
           </li>
 
-          <li class="timeline-item">
+          <li class="timeline-item reveal">
             <span class="timeline-dot" aria-hidden="true"></span>
             <article class="card edu-card">
               <div class="edu-meta">
@@ -164,7 +193,7 @@
             </article>
           </li>
 
-          <li class="timeline-item current">
+          <li class="timeline-item current reveal">
             <span class="timeline-dot" aria-hidden="true"></span>
             <article class="card edu-card">
               <div class="edu-meta">
@@ -181,33 +210,34 @@
     </section>
 
     <!-- =========================================================================
-         03 — HACKATHONS
+         03 — PROJECTS AND HACKATHONS
+         Short summary in each card. The role opens on click.
+         All three <details> share name="projects", so only one opens at a time.
          ========================================================================= -->
     <section id="hackathons" class="section">
       <div class="container">
 
-        <p class="section-label">03 — Hackathons</p>
-        <h2 class="section-title">Hackathons and team projects</h2>
+        <header class="section-head">
+          <p class="section-label">&#10022; 03 — Projects and hackathons</p>
+          <h2 class="section-title">Things I have built</h2>
+        </header>
 
         <div class="hack-grid">
 
           <!-- Hacktoberfest — Laabhsetu -->
-          <article class="card hack-card">
+          <article class="card hack-card reveal">
             <div class="hack-top">
               <span class="tag tag-gold">Hacktoberfest</span>
-              <span class="hack-domain">AgriTech · Web Development</span>
+              <span class="hack-domain">AgriTech · Web</span>
             </div>
-            <h3>Laabhsetu — Smart Mandi Price Comparison Platform</h3>
-            <p>
-              Farmer-focused platform that compares mandi prices, transport costs and expenses to estimate net
-              returns. It helps farmers find the most profitable market for their crops.
-            </p>
-            <details class="hack-details">
+            <h3>Laabhsetu</h3>
+            <p>Smart mandi price comparison for farmers.</p>
+            <details class="hack-details" name="projects">
               <summary>My role and contributions</summary>
               <div class="hack-details-body">
                 <h4>Concept development and team collaboration</h4>
                 <ul>
-                  <li>Contributed to the project concept and solution approach.</li>
+                  <li>Compared mandi prices, transport costs and expenses to estimate net returns.</li>
                   <li>Studied farmer requirements and translated them into features.</li>
                   <li>Collaborated with the team on application development and project planning.</li>
                 </ul>
@@ -216,56 +246,47 @@
           </article>
 
           <!-- Smart India Hackathon — ResQLink -->
-          <article class="card hack-card">
+          <article class="card hack-card reveal">
             <div class="hack-top">
               <span class="tag tag-gold">Smart India Hackathon</span>
               <span class="hack-domain">Robotics · AI</span>
             </div>
-            <h3>ResQLink — Drone-Assisted Search and Rescue</h3>
-            <p>
-              A multi-agent search and rescue system: one mother drone, three to four child drones and ground
-              rovers for disaster response, with adaptive mission planning.
-            </p>
-            <details class="hack-details">
+            <h3>ResQLink</h3>
+            <p>Drone-assisted search and rescue system.</p>
+            <details class="hack-details" name="projects">
               <summary>My role and contributions</summary>
               <div class="hack-details-body">
                 <h4>Software — search coverage and gap intelligence</h4>
                 <ul>
+                  <li>Multi-agent system: one mother drone, three to four child drones and ground rovers.</li>
                   <li>Explored search-area coverage monitoring and tracking.</li>
-                  <li>Worked on identifying regions that were not searched enough.</li>
-                  <li>Explored search prioritisation and adaptive mission planning.</li>
-                  <li>Studied coordination between aerial drones and ground rovers.</li>
+                  <li>Worked on finding regions that were not searched enough.</li>
+                  <li>Studied search prioritisation and coordination between drones and rovers.</li>
                 </ul>
-                <p><strong>Key areas:</strong> Robotics, multi-agent systems, AI, search intelligence, mission
-                  planning.</p>
               </div>
             </details>
           </article>
 
           <!-- Scaler x Wispr Flow — CareRelay -->
-          <article class="card hack-card">
+          <article class="card hack-card reveal">
             <div class="hack-top">
-              <span class="tag tag-cyan">Scaler × Wispr Flow Hackathon</span>
-              <span class="hack-domain">HealthTech · AI · Voice</span>
+              <span class="tag tag-cyan">Scaler × Wispr Flow</span>
+              <span class="hack-domain">HealthTech · Voice</span>
             </div>
-            <h3>CareRelay — Voice-First Healthcare Workflow Assistant</h3>
-            <p>
-              A voice workspace that turns spoken consultations into structured clinical records, prescriptions
-              and referrals, with doctor approval before every action.
-            </p>
-            <details class="hack-details">
+            <h3>CareRelay</h3>
+            <p>Voice-first healthcare workflow assistant.</p>
+            <details class="hack-details" name="projects">
               <summary>My role and contributions</summary>
               <div class="hack-details-body">
                 <h4>Role: Hackathon Participant</h4>
                 <ul>
-                  <li>Contributed to brainstorming, problem identification and solution design.</li>
-                  <li>Shaped the solution and its workflow from requirements to architecture.</li>
-                  <li>Translated real-world clinical requirements into actionable features.</li>
-                  <li>Worked with the team on developing and refining the proposed solution.</li>
-                  <li>Contributed to the overall project development and presentation.</li>
+                  <li>Brainstorming, problem identification and solution design.</li>
+                  <li>Shaped the workflow from requirements to architecture with the team.</li>
+                  <li>Translated clinical requirements into actionable features.</li>
+                  <li>Contributed to the project development and presentation.</li>
                 </ul>
-                <p><strong>What I learned:</strong> Hands-on exposure to collaborative product development, rapid
-                  problem-solving and building innovative solutions under time constraints.</p>
+                <p><strong>What I learned:</strong> Collaborative product development and rapid problem-solving
+                  under time constraints.</p>
               </div>
             </details>
           </article>
@@ -281,12 +302,14 @@
     <section id="skills" class="section">
       <div class="container">
 
-        <p class="section-label">04 — Skills</p>
-        <h2 class="section-title">Skills and tools</h2>
+        <header class="section-head">
+          <p class="section-label">&#10022; 04 — Skills</p>
+          <h2 class="section-title">Skills and tools</h2>
+        </header>
 
         <div class="skills-grid">
 
-          <div class="card skill-card">
+          <div class="card skill-card reveal">
             <div class="skill-top">
               <span class="skill-name">Python</span>
               <span class="skill-value">60%</span>
@@ -294,11 +317,10 @@
             <div class="meter">
               <div class="meter-fill fill-python"></div>
             </div>
-            <p class="skill-caption">Scripting, data pipelines, backend prototypes and multi-agent AI
-              simulations.</p>
+            <p class="skill-caption">Scripting, data pipelines and AI simulations.</p>
           </div>
 
-          <div class="card skill-card">
+          <div class="card skill-card reveal">
             <div class="skill-top">
               <span class="skill-name">HTML</span>
               <span class="skill-value">30%</span>
@@ -306,10 +328,10 @@
             <div class="meter">
               <div class="meter-fill fill-html"></div>
             </div>
-            <p class="skill-caption">Clean page structure, semantic tags and accessible landmarks.</p>
+            <p class="skill-caption">Clean structure and semantic tags.</p>
           </div>
 
-          <div class="card skill-card">
+          <div class="card skill-card reveal">
             <div class="skill-top">
               <span class="skill-name">CSS</span>
               <span class="skill-value">25%</span>
@@ -317,10 +339,10 @@
             <div class="meter">
               <div class="meter-fill fill-css"></div>
             </div>
-            <p class="skill-caption">Responsive layouts, pure CSS animations and modern styling.</p>
+            <p class="skill-caption">Responsive layouts and CSS animations.</p>
           </div>
 
-          <div class="card skill-card">
+          <div class="card skill-card reveal">
             <div class="skill-top">
               <span class="skill-name">AI Agents</span>
               <span class="skill-value">30%</span>
@@ -328,8 +350,7 @@
             <div class="meter">
               <div class="meter-fill fill-agents"></div>
             </div>
-            <p class="skill-caption">Multi-agent workflows, drone coverage ideas and voice-assisted workflow
-              design.</p>
+            <p class="skill-caption">Multi-agent workflows and voice tools.</p>
           </div>
 
         </div>
@@ -354,30 +375,32 @@
     <section id="contact" class="section">
       <div class="container contact">
 
-        <p class="section-label">05 — Contact</p>
-        <h2 class="section-title">Let's build something together</h2>
-        <p class="section-lead">
-          Open to internships, hackathon teams and collaborations in AI, robotics and web development.
-        </p>
+        <header class="section-head">
+          <p class="section-label">&#10022; 05 — Contact</p>
+          <h2 class="section-title">Let's build something together</h2>
+          <p class="section-lead">
+            Open to internships, hackathon teams and collaborations in AI, robotics and web development.
+          </p>
+        </header>
 
         <div class="contact-links">
 
-          <a class="contact-link" href="mailto:aarushraj15618@gmail.com">
+          <a class="contact-link reveal" href="mailto:aarushraj15618@gmail.com">
             <span class="contact-label">Email</span>
             <span class="contact-value">aarushraj15618@gmail.com</span>
           </a>
 
-          <a class="contact-link" href="tel:+919573691401">
+          <a class="contact-link reveal" href="tel:+919573691401">
             <span class="contact-label">Phone</span>
             <span class="contact-value">+91 95736 91401</span>
           </a>
 
-          <a class="contact-link" href="https://github.com/AarushRaj-Veyr" target="_blank" rel="noopener noreferrer">
+          <a class="contact-link reveal" href="https://github.com/AarushRaj-Veyr" target="_blank" rel="noopener noreferrer">
             <span class="contact-label">GitHub</span>
             <span class="contact-value">github.com/AarushRaj-Veyr</span>
           </a>
 
-          <a class="contact-link" href="https://www.linkedin.com/in/b-aarush-raj-ab4765331" target="_blank"
+          <a class="contact-link reveal" href="https://www.linkedin.com/in/b-aarush-raj-ab4765331" target="_blank"
             rel="noopener noreferrer">
             <span class="contact-label">LinkedIn</span>
             <span class="contact-value">linkedin.com/in/b-aarush-raj-ab4765331</span>
@@ -399,7 +422,7 @@
        ========================================================================= -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© 2026 B.V.M Aarush Raj. Turning curiosity into code and ideas into impact.</p>
+      <p>© 2026 B.V.M Aarush Raj. Built with HTML and CSS, no JavaScript.</p>
       <div class="footer-links">
         <a href="https://github.com/AarushRaj-Veyr" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/b-aarush-raj-ab4765331" target="_blank" rel="noopener noreferrer">LinkedIn</a>
