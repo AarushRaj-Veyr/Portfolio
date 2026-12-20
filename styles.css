@@ -650,7 +650,9 @@ a {
 .more-card::before,
 .more-card::after,
 .contact-link::before,
-.contact-link::after {
+.contact-link::after,
+.sky-window::before,
+.sky-window::after {
   content: "";
   position: absolute;
   width: 12px;
@@ -661,7 +663,8 @@ a {
 
 .card::before,
 .more-card::before,
-.contact-link::before {
+.contact-link::before,
+.sky-window::before {
   top: -1px;
   left: -1px;
   border-right: 0;
@@ -670,7 +673,8 @@ a {
 
 .card::after,
 .more-card::after,
-.contact-link::after {
+.contact-link::after,
+.sky-window::after {
   right: -1px;
   bottom: -1px;
   border-left: 0;
@@ -840,6 +844,151 @@ a {
 
 .more-body p + p {
   margin-top: 0.8rem;
+}
+
+/* --- January sky: a small star-chart window with two CSS-only tabs ---
+   Two hidden radio inputs switch the panel. No JavaScript.
+   It shows star facts only: no horoscope, no sign traits. */
+.sky-window {
+  position: relative;
+  margin-top: 1rem;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 6px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+}
+
+.sky-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.sky-title {
+  flex: 1;
+}
+
+.sky-hint {
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* Hidden radios that drive the tabs */
+.sky-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sky-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+}
+
+.sky-tabs label {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sky-tabs label:hover {
+  border-color: rgba(125, 211, 252, 0.7);
+  color: #e0f2fe;
+}
+
+#sky-capricornus:checked ~ .sky-tabs label[for="sky-capricornus"],
+#sky-aquarius:checked ~ .sky-tabs label[for="sky-aquarius"] {
+  border-color: var(--cyan);
+  background: rgba(125, 211, 252, 0.16);
+  color: #e0f2fe;
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.22), inset 0 0 12px rgba(125, 211, 252, 0.1);
+}
+
+#sky-capricornus:focus-visible ~ .sky-tabs label[for="sky-capricornus"],
+#sky-aquarius:focus-visible ~ .sky-tabs label[for="sky-aquarius"] {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.sky-panel {
+  display: none;
+  margin-top: 0.9rem;
+  animation: window-open 0.3s ease both;
+}
+
+#sky-capricornus:checked ~ .sky-panel-cap,
+#sky-aquarius:checked ~ .sky-panel-aqr {
+  display: block;
+}
+
+.sky-period {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.sky-chart {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.sky-map {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.16));
+}
+
+.sky-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sky-facts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed rgba(125, 211, 252, 0.14);
+  font-size: 0.88rem;
+  color: #e0f2fe;
+}
+
+.sky-facts li:last-child {
+  border-bottom: 0;
+}
+
+.sky-facts span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 
@@ -1342,6 +1491,15 @@ a {
 @media (max-width: 560px) {
   .contact-links {
     grid-template-columns: 1fr; /* stack the contact cards on small screens */
+  }
+
+  .sky-chart {
+    grid-template-columns: 1fr; /* stack the star chart above its facts */
+  }
+
+  .sky-map {
+    max-width: 15rem;
+    margin-inline: auto;
   }
 }
 
