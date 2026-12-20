@@ -487,9 +487,10 @@ a {
 
 .edu-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.4rem 1rem;
   margin-bottom: 0.4rem;
 }
 
@@ -533,6 +534,7 @@ a {
 .hack-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  align-items: start; /* each card keeps its own height when a drawer opens */
   gap: 1.25rem;
 }
 
@@ -651,24 +653,27 @@ a {
    ========================================================================== */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 .skill-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
+  gap: 0.25rem 0.75rem;
   margin-bottom: 0.7rem;
 }
 
 .skill-name {
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
 }
 
 .skill-value {
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--cyan);
@@ -754,9 +759,9 @@ a {
 
 .contact-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  max-width: 52rem;
+  max-width: 46rem;
   margin: 0 auto;
   text-align: left;
 }
@@ -862,6 +867,12 @@ a {
 
   .section {
     padding: 4rem 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-links {
+    grid-template-columns: 1fr; /* stack the contact cards on small screens */
   }
 }
 
