@@ -39,7 +39,7 @@
   --cyan: #7dd3fc;
   --violet: #a78bfa;
 
-  --radius: 8px; /* system windows are close to square */
+  --radius: 8px; /* near-square corners for window cards */
 
   --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
@@ -361,8 +361,8 @@ a {
 .hero-text > *:nth-child(5) { animation-delay: 0.28s; }
 .hero-text > *:nth-child(6) { animation-delay: 0.34s; }
 
-/* Small mono line above the hero badge, like a system notice. */
-.system-line {
+/* Small mono note above the hero badge. */
+.hero-note {
   margin-bottom: 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -372,7 +372,7 @@ a {
   text-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
 }
 
-.system-line .sys-mark {
+.hero-note .note-mark {
   margin-right: 0.4rem;
   font-size: 0.8rem;
 }
@@ -720,9 +720,9 @@ a {
   color: var(--violet);
 }
 
-/* --- Collapsible system windows (used in About and Projects) ---
-   The summary is a small ORV-style "system window" bar.
-   Clicking it opens the message panel below. All with HTML + CSS only. */
+/* --- Collapsible windows (used in About and Projects) ---
+   The summary is a small ORV-style window bar.
+   Clicking it opens the panel below. All with HTML + CSS only. */
 .more-card {
   position: relative;
   border: 1px solid rgba(125, 211, 252, 0.22);
@@ -776,14 +776,14 @@ a {
 }
 
 /* Window glyph on the left, glowing softly */
-.sys-tag {
+.win-tag {
   font-size: 0.78rem;
   line-height: 1;
   text-shadow: 0 0 10px rgba(125, 211, 252, 0.85);
 }
 
 /* The label takes the free space, so the + key stays on the right */
-.sys-text {
+.win-text {
   flex: 1;
   text-align: left;
 }
@@ -830,20 +830,6 @@ a {
   background: linear-gradient(180deg, rgba(10, 20, 44, 0.75), rgba(6, 11, 26, 0.85));
   box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.06);
   animation: window-open 0.3s ease both;
-}
-
-/* Small "SYSTEM MESSAGE" header drawn by CSS, with a dashed divider */
-.more-body::before,
-.hack-details-body::before {
-  content: "\25A3  SYSTEM MESSAGE";
-  display: block;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px dashed rgba(125, 211, 252, 0.2);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  color: rgba(125, 211, 252, 0.75);
 }
 
 .more-body p {
@@ -1289,7 +1275,7 @@ a {
   100%     { opacity: 0; transform: translate(-12rem, 8rem) rotate(-35deg); }
 }
 
-/* An opened system window slides in slightly. */
+/* An opened panel slides in slightly. */
 @keyframes window-open {
   from { opacity: 0; transform: translateY(-0.4rem); }
   to   { opacity: 1; transform: none; }
@@ -1317,7 +1303,7 @@ a {
    19. RESPONSIVE — rules for smaller screens
    ========================================================================== */
 @media (max-width: 900px) {
-  .system-line {
+  .hero-note {
     font-size: 0.6rem;
     letter-spacing: 0.12em;
   }
