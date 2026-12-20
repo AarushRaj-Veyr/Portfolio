@@ -8,7 +8,7 @@
    04. Layout helpers
    05. Scroll progress bar
    06. Navbar
-   07. Hero and planet
+   07. Hero and star chart
    08. Buttons
    09. Section headings
    10. Scroll reveal
@@ -336,7 +336,7 @@ a {
 /* ==========================================================================
    07. HERO AND PLANET
    Two columns on desktop: text on the left, space scene on the right.
-   The planet floats, the dashed orbit turns, and a moon rides the orbit.
+   The crown constellation twinkles on a star chart, and halo rings expand from it.
    ========================================================================== */
 .hero {
   padding: 6.5rem 0 5.5rem;
@@ -432,7 +432,9 @@ a {
   gap: 0.9rem;
 }
 
-/* --- Space scene --- */
+/* --- Space scene: a star chart with a crown constellation ---
+   No planet and no orbit. The stars twinkle in place, and two soft
+   halo rings expand from the chart like a signal. */
 .hero-visual {
   position: relative;
   display: grid;
@@ -440,73 +442,90 @@ a {
   min-height: 24rem;
 }
 
-/* Soft glow behind the planet */
+/* Soft glow behind the chart */
 .hero-visual::before {
   content: "";
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 24rem;
-  height: 24rem;
+  width: 22rem;
+  height: 22rem;
   max-width: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.3), transparent 65%);
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.28), transparent 65%);
   filter: blur(8px);
 }
 
-.planet {
+.star-stage {
   position: relative;
-  width: 12rem;
-  height: 12rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #c7d2fe 0%, #818cf8 22%, #4f46e5 48%, #1e1b4b 78%, #0b1024 100%);
-  box-shadow: inset -18px -14px 40px rgba(2, 6, 23, 0.85), 0 0 60px rgba(129, 140, 248, 0.35);
-  animation: float 6s ease-in-out infinite;
+  display: grid;
+  place-items: center;
+  width: min(26rem, 100%);
+  aspect-ratio: 1;
 }
 
-/* The ring is an ellipse rotated and centered on the planet. */
-.planet-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 19rem;
-  height: 4.8rem;
-  transform: translate(-50%, -50%) rotate(-20deg);
-  border-radius: 50%;
-  border: 2px solid rgba(167, 139, 250, 0.55);
-  box-shadow: 0 0 18px rgba(167, 139, 250, 0.25);
+.constellation-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.18));
 }
 
-/* Dashed orbit ring that turns slowly. */
-.orbit {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 21rem;
-  height: 21rem;
-  max-width: 100%;
-  border-radius: 50%;
-  border: 1px dashed rgba(148, 163, 184, 0.35);
-  animation: spin 26s linear infinite;
+/* Thin guide rings of the star chart */
+.chart-ring {
+  stroke: rgba(125, 211, 252, 0.16);
+  stroke-width: 1;
 }
 
-/* The moon rides the edge of the orbit. */
-.orbit-moon {
+.chart-ring.dashed {
+  stroke: rgba(125, 211, 252, 0.22);
+  stroke-dasharray: 3 9;
+}
+
+/* Lines that join the stars of the crown */
+.c-line {
+  stroke: rgba(147, 197, 253, 0.5);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+/* Stars twinkle in place */
+.c-star {
+  fill: #e0f2fe;
+  animation: twinkle 4.2s ease-in-out infinite;
+}
+
+.c-star.bright {
+  fill: #fde68a;
+  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.95));
+  animation-duration: 3s;
+}
+
+.delay-1 { animation-delay: 1.1s; }
+.delay-2 { animation-delay: 2.2s; }
+.delay-3 { animation-delay: 3.3s; }
+
+/* Two halo rings that expand and fade, like a signal from the stars. */
+.halo {
   position: absolute;
-  top: 50%;
-  left: -0.45rem;
-  width: 0.9rem;
-  height: 0.9rem;
+  inset: 14%;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 14px var(--gold);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  animation: halo 5s ease-out infinite;
+}
+
+.halo-2 {
+  animation-delay: 2.5s;
 }
 
 /* Shooting star: hidden most of the time, then crosses the scene. */
 .shooting-star {
   position: absolute;
-  top: 12%;
-  left: 65%;
+  top: 4%;
+  left: 58%;
   width: 7rem;
   height: 2px;
   border-radius: 999px;
@@ -1258,13 +1277,10 @@ a {
   to   { opacity: 1; transform: none; }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-0.9rem); }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
+/* Halo rings grow outward from the star chart and fade. */
+@keyframes halo {
+  0%   { transform: scale(0.75); opacity: 0.7; }
+  100% { transform: scale(1.3); opacity: 0; }
 }
 
 @keyframes shoot {
@@ -1315,22 +1331,11 @@ a {
   }
 
   .hero-visual {
-    min-height: 17rem;
+    min-height: 18rem;
   }
 
-  .planet {
-    width: 9rem;
-    height: 9rem;
-  }
-
-  .planet-ring {
-    width: 14.5rem;
-    height: 3.6rem;
-  }
-
-  .orbit {
-    width: 15.5rem;
-    height: 15.5rem;
+  .star-stage {
+    width: min(19rem, 100%);
   }
 
   .about-grid {

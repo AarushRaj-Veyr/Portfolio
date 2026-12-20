@@ -31,7 +31,7 @@
 
     <!-- Constellations: thin lines join stars that twinkle -->
     <svg class="bg-constellations" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <!-- Top right, around the hero planet -->
+      <!-- Top right, near the hero star chart -->
       <g>
         <path d="M820,210 L920,130 L1040,105 L1150,150 L1220,240 L1170,340 L1060,380" />
         <path d="M1040,105 L1120,50" />
@@ -110,7 +110,7 @@
   <main>
 
     <!-- =========================================================================
-         HERO — name, role, short intro, and an orbiting planet
+         HERO — name, role, short intro, and a constellation star chart
          ========================================================================= -->
     <section id="top" class="hero">
       <div class="container hero-grid">
@@ -135,13 +135,43 @@
           </div>
         </div>
 
-        <!-- Decorative space scene: planet, ring, orbiting moon and a shooting star -->
+        <!-- Decorative ORV-style scene: a crown constellation on a star chart -->
         <div class="hero-visual" aria-hidden="true">
-          <div class="orbit">
-            <span class="orbit-moon"></span>
-          </div>
-          <div class="planet">
-            <span class="planet-ring"></span>
+          <div class="star-stage">
+            <span class="halo"></span>
+            <span class="halo halo-2"></span>
+
+            <svg class="constellation-map" viewBox="0 0 420 420" fill="none">
+              <defs>
+                <radialGradient id="stageGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.22" />
+                  <stop offset="60%" stop-color="#a78bfa" stop-opacity="0.1" />
+                  <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- soft light behind the crown -->
+              <circle cx="210" cy="210" r="150" fill="url(#stageGlow)" />
+
+              <!-- star chart rings -->
+              <circle class="chart-ring" cx="210" cy="210" r="198" />
+              <circle class="chart-ring dashed" cx="210" cy="210" r="162" />
+
+              <!-- crown constellation -->
+              <path class="c-line"
+                d="M105,272 L140,170 L180,226 L210,132 L240,226 L280,170 L315,272 Z" />
+              <path class="c-line" d="M178,272 L242,272" />
+              <path class="c-line" d="M210,132 L210,92" />
+
+              <circle class="c-star" cx="105" cy="272" r="3" />
+              <circle class="c-star delay-1" cx="140" cy="170" r="3.4" />
+              <circle class="c-star delay-2" cx="180" cy="226" r="2.6" />
+              <circle class="c-star bright" cx="210" cy="132" r="5" />
+              <circle class="c-star delay-1" cx="240" cy="226" r="2.6" />
+              <circle class="c-star delay-3" cx="280" cy="170" r="3.4" />
+              <circle class="c-star delay-2" cx="315" cy="272" r="3" />
+              <circle class="c-star bright delay-1" cx="210" cy="92" r="3.2" />
+            </svg>
           </div>
           <span class="shooting-star"></span>
         </div>
