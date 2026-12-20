@@ -1,6 +1,31 @@
 <!DOCTYPE html>
+<!-- ==========================================================================
+     PORTFOLIO — B.V.M Aarush Raj
+     Built with HTML and CSS only. There is no JavaScript.
+     --------------------------------------------------------------------------
+     This file has one block for each heading on the page, in page order:
+
+       PART 1  HEAD .............. title, fonts and stylesheet link
+       PART 2  PAGE TOP BAR ...... scroll progress bar (decorative)
+       PART 3  SPACE BACKGROUND .. nebula, star stream, constellations (decorative)
+       PART 4  HEADING: Navigation bar
+       PART 5  HEADING: Hero (name, role, intro and floating code window)
+       PART 6  HEADING: About ("A builder who learns by doing")
+       PART 7  HEADING: Education ("Education timeline")
+       PART 8  HEADING: Projects ("Things I have built")
+       PART 9  HEADING: Skills ("Skills and tools")
+       PART 10 HEADING: Contact ("Let's build something together")
+       PART 11 FOOTER
+
+     Each block names the HTML classes it uses. The styles for each block live
+     in styles.css under the same part name and number.
+     ========================================================================== -->
 <html lang="en">
 
+<!-- ==========================================================================
+     PART 1 — HEAD
+     Page title, description, fonts and the link to styles.css.
+     ========================================================================== -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,16 +47,25 @@
 
 <body>
 
-  <!-- Thin bar at the top that fills as the page scrolls -->
+  <!-- ========================================================================
+       PART 2 — PAGE TOP BAR
+       A thin bar at the top that fills as the page scrolls.
+       Classes: .progress-bar
+       ======================================================================== -->
   <div class="progress-bar" aria-hidden="true"></div>
 
-  <!-- Space background: nebula glow, star stream, constellations and drifting stars -->
+  <!-- ========================================================================
+       PART 3 — SPACE BACKGROUND
+       Fixed layer behind the whole page: nebula glow, star stream, three
+       constellations and drifting stars. Decorative only.
+       Classes: .space-bg, .star-stream, .bg-constellations, .c-bright
+       ======================================================================== -->
   <div class="space-bg" aria-hidden="true">
     <div class="star-stream"></div>
 
     <!-- Constellations: thin lines join stars that twinkle -->
     <svg class="bg-constellations" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <!-- Top right, near the hero star chart -->
+      <!-- Top right, near the hero code window -->
       <g>
         <path d="M820,210 L920,130 L1040,105 L1150,150 L1220,240 L1170,340 L1060,380" />
         <path d="M1040,105 L1120,50" />
@@ -79,9 +113,13 @@
     </svg>
   </div>
 
-  <!-- =========================================================================
-       NAVIGATION BAR
-       ========================================================================= -->
+  <!-- ========================================================================
+       PART 4 — HEADING: NAVIGATION BAR
+       Sticky bar at the top: name on the left, page links in the middle,
+       GitHub and LinkedIn buttons on the right.
+       Classes: .navbar, .navbar-inner, .brand, .brand-mark, .brand-name,
+                .nav-links, .nav-actions, .pill-link
+       ======================================================================== -->
   <header class="navbar">
     <div class="container navbar-inner">
 
@@ -109,9 +147,18 @@
 
   <main>
 
-    <!-- =========================================================================
-         HERO — name, role, short intro, and a constellation star chart
-         ========================================================================= -->
+    <!-- ======================================================================
+         PART 5 — HEADING: HERO
+         Visible heading: "B.V.M Aarush Raj"
+         Left: intro text and two buttons.
+         Right: a floating code window on halo rings (the moving element).
+         Classes: .hero, .hero-grid, .hero-text, .hero-note, .note-mark,
+                  .hero-badge, .dot, .gradient-text, .hero-tagline, .hero-bio,
+                  .hero-buttons, .btn, .btn-primary, .btn-secondary,
+                  .hero-visual, .star-stage, .halo, .halo-2, .code-float,
+                  .code-window, .code-bar, .code-dot, .code-file,
+                  .code-body, .tok-key, .tok-fn, .tok-name, .shooting-star
+         ====================================================================== -->
     <section id="top" class="hero">
       <div class="container hero-grid">
 
@@ -135,43 +182,26 @@
           </div>
         </div>
 
-        <!-- Decorative ORV-style scene: a crown constellation on a star chart -->
+        <!-- Decorative scene: a small code window that floats over two halo rings -->
         <div class="hero-visual" aria-hidden="true">
           <div class="star-stage">
             <span class="halo"></span>
             <span class="halo halo-2"></span>
 
-            <svg class="constellation-map" viewBox="0 0 420 420" fill="none">
-              <defs>
-                <radialGradient id="stageGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.22" />
-                  <stop offset="60%" stop-color="#a78bfa" stop-opacity="0.1" />
-                  <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-
-              <!-- soft light behind the crown -->
-              <circle cx="210" cy="210" r="150" fill="url(#stageGlow)" />
-
-              <!-- star chart rings -->
-              <circle class="chart-ring" cx="210" cy="210" r="198" />
-              <circle class="chart-ring dashed" cx="210" cy="210" r="162" />
-
-              <!-- crown constellation -->
-              <path class="c-line"
-                d="M105,272 L140,170 L180,226 L210,132 L240,226 L280,170 L315,272 Z" />
-              <path class="c-line" d="M178,272 L242,272" />
-              <path class="c-line" d="M210,132 L210,92" />
-
-              <circle class="c-star" cx="105" cy="272" r="3" />
-              <circle class="c-star delay-1" cx="140" cy="170" r="3.4" />
-              <circle class="c-star delay-2" cx="180" cy="226" r="2.6" />
-              <circle class="c-star bright" cx="210" cy="132" r="5" />
-              <circle class="c-star delay-1" cx="240" cy="226" r="2.6" />
-              <circle class="c-star delay-3" cx="280" cy="170" r="3.4" />
-              <circle class="c-star delay-2" cx="315" cy="272" r="3" />
-              <circle class="c-star bright delay-1" cx="210" cy="92" r="3.2" />
-            </svg>
+            <!-- The moving element: the code window floats up and down -->
+            <div class="code-float">
+              <div class="code-window">
+                <div class="code-bar">
+                  <span class="code-dot code-dot-red"></span>
+                  <span class="code-dot code-dot-gold"></span>
+                  <span class="code-dot code-dot-green"></span>
+                  <span class="code-file">aarush.py</span>
+                </div>
+                <pre class="code-body"><code><span class="tok-key">class</span> <span class="tok-name">Builder</span>:
+    <span class="tok-key">def</span> <span class="tok-fn">build</span>(self, idea):
+        <span class="tok-key">return</span> <span class="tok-fn">product</span>(idea)</code></pre>
+              </div>
+            </div>
           </div>
           <span class="shooting-star"></span>
         </div>
@@ -179,9 +209,15 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         01 — ABOUT
-         ========================================================================= -->
+    <!-- ======================================================================
+         PART 6 — HEADING: ABOUT
+         Visible heading: "A builder who learns by doing"
+         Left: short intro and one collapsible drawer.
+         Right: three focus cards.
+         Classes: .section-head, .section-label, .section-title, .section-lead,
+                  .about-grid, .about-text, .more-card, .win-tag, .win-text,
+                  .more-body, .focus-cards, .card, .card-num
+         ====================================================================== -->
     <section id="about" class="section">
       <div class="container">
 
@@ -201,6 +237,7 @@
               building products from zero to one.
             </p>
 
+            <!-- Collapsible drawer: click the summary to open the extra text -->
             <details class="more-card">
               <summary>
                 <span class="win-tag">&#9635;</span>
@@ -217,80 +254,6 @@
                 </p>
               </div>
             </details>
-
-            <div class="sky-window">
-              <div class="sky-head">
-                <span class="win-tag">&#9635;</span>
-                <span class="sky-title">January sky</span>
-                <span class="sky-hint">Born in January</span>
-              </div>
-
-              <input class="sky-input" type="radio" name="january-sky" id="sky-capricornus" checked />
-              <input class="sky-input" type="radio" name="january-sky" id="sky-aquarius" />
-
-              <div class="sky-tabs" role="tablist" aria-label="January constellations">
-                <label for="sky-capricornus">Capricornus</label>
-                <label for="sky-aquarius">Aquarius</label>
-              </div>
-
-              <div class="sky-panel sky-panel-cap">
-                <p class="sky-period">Early January · Capricornus</p>
-                <div class="sky-chart">
-                  <svg class="sky-map" viewBox="0 0 240 150" fill="none" aria-hidden="true">
-                    <path class="c-line" d="M36,60 L56,46 L68,62 L84,72 L94,82 L70,112 L120,122 L140,72 L150,84 L184,98 L212,86 L196,74" />
-                    <circle class="c-star" cx="36" cy="60" r="2.4" />
-                    <circle class="c-star delay-1" cx="56" cy="46" r="2.8" />
-                    <circle class="c-star delay-2" cx="68" cy="62" r="2.2" />
-                    <circle class="c-star delay-3" cx="84" cy="72" r="2.4" />
-                    <circle class="c-star delay-1" cx="94" cy="82" r="2.2" />
-                    <circle class="c-star delay-2" cx="70" cy="112" r="2.6" />
-                    <circle class="c-star delay-3" cx="120" cy="122" r="2.4" />
-                    <circle class="c-star delay-1" cx="140" cy="72" r="2.2" />
-                    <circle class="c-star delay-2" cx="150" cy="84" r="2.4" />
-                    <circle class="c-star delay-3" cx="196" cy="74" r="2.6" />
-                    <circle class="c-star bright" cx="212" cy="86" r="4" />
-                    <circle class="c-star delay-1" cx="184" cy="98" r="2.2" />
-                  </svg>
-                  <ul class="sky-facts">
-                    <li><span>Best month</span>September</li>
-                    <li><span>Brightest star</span>Deneb Algedi</li>
-                    <li><span>Area</span>414 square degrees</li>
-                    <li><span>Sun in front</span>20 Jan – 16 Feb</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="sky-panel sky-panel-aqr">
-                <p class="sky-period">Late January · Aquarius</p>
-                <div class="sky-chart">
-                  <svg class="sky-map" viewBox="0 0 240 150" fill="none" aria-hidden="true">
-                    <path class="c-line" d="M50,88 L62,112 L56,62 L94,54 L98,42 L112,48 L104,64 L118,58 L94,88 L100,110 L140,76 L158,84 L174,102 L190,84 L206,96 L226,88" />
-                    <circle class="c-star" cx="50" cy="88" r="2.4" />
-                    <circle class="c-star delay-1" cx="62" cy="112" r="2.4" />
-                    <circle class="c-star delay-3" cx="94" cy="54" r="2.2" />
-                    <circle class="c-star delay-1" cx="98" cy="42" r="2.2" />
-                    <circle class="c-star delay-2" cx="112" cy="48" r="2.2" />
-                    <circle class="c-star delay-3" cx="104" cy="64" r="2.2" />
-                    <circle class="c-star delay-1" cx="118" cy="58" r="2.2" />
-                    <circle class="c-star delay-2" cx="94" cy="88" r="2.4" />
-                    <circle class="c-star delay-3" cx="100" cy="110" r="2.4" />
-                    <circle class="c-star delay-1" cx="140" cy="76" r="2.6" />
-                    <circle class="c-star delay-2" cx="158" cy="84" r="2.4" />
-                    <circle class="c-star delay-3" cx="174" cy="102" r="2.2" />
-                    <circle class="c-star delay-1" cx="190" cy="84" r="2.4" />
-                    <circle class="c-star bright delay-2" cx="56" cy="62" r="4" />
-                    <circle class="c-star delay-2" cx="206" cy="96" r="2.4" />
-                    <circle class="c-star delay-3" cx="226" cy="88" r="2.6" />
-                  </svg>
-                  <ul class="sky-facts">
-                    <li><span>Best month</span>October</li>
-                    <li><span>Brightest star</span>Sadalsuud</li>
-                    <li><span>Area</span>980 square degrees</li>
-                    <li><span>Sun in front</span>16 Feb – 12 Mar</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
           </div>
 
           <div class="focus-cards">
@@ -318,9 +281,13 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         02 — EDUCATION TIMELINE
-         ========================================================================= -->
+    <!-- ======================================================================
+         PART 7 — HEADING: EDUCATION
+         Visible heading: "Education timeline"
+         Three steps on a vertical line. The last step is marked "Current".
+         Classes: .timeline, .timeline-item, .timeline-dot, .edu-card,
+                  .edu-meta, .edu-level, .edu-step, .edu-school, .badge-current
+         ====================================================================== -->
     <section id="education" class="section">
       <div class="container">
 
@@ -369,11 +336,14 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         03 — PROJECTS AND HACKATHONS
-         Short summary in each card. The role opens on click.
-         All three <details> share name="projects", so only one opens at a time.
-         ========================================================================= -->
+    <!-- ======================================================================
+         PART 8 — HEADING: PROJECTS
+         Visible heading: "Things I have built"
+         Three project cards. Each card has a collapsible drawer for the role.
+         All three drawers share name="projects", so only one opens at a time.
+         Classes: .hack-grid, .hack-card, .hack-top, .tag, .tag-gold, .tag-cyan,
+                  .hack-domain, .hack-details, .hack-details-body
+         ====================================================================== -->
     <section id="hackathons" class="section">
       <div class="container">
 
@@ -384,7 +354,7 @@
 
         <div class="hack-grid">
 
-          <!-- Hacktoberfest — Laabhsetu -->
+          <!-- Project 1: Hacktoberfest — Laabhsetu -->
           <article class="card hack-card reveal">
             <div class="hack-top">
               <span class="tag tag-gold">Hacktoberfest</span>
@@ -408,7 +378,7 @@
             </details>
           </article>
 
-          <!-- Smart India Hackathon — ResQLink -->
+          <!-- Project 2: Smart India Hackathon — ResQLink -->
           <article class="card hack-card reveal">
             <div class="hack-top">
               <span class="tag tag-gold">Smart India Hackathon</span>
@@ -433,7 +403,7 @@
             </details>
           </article>
 
-          <!-- Scaler x Wispr Flow — CareRelay -->
+          <!-- Project 3: Scaler x Wispr Flow — CareRelay -->
           <article class="card hack-card reveal">
             <div class="hack-top">
               <span class="tag tag-cyan">Scaler × Wispr Flow</span>
@@ -465,9 +435,14 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         04 — SKILLS
-         ========================================================================= -->
+    <!-- ======================================================================
+         PART 9 — HEADING: SKILLS
+         Visible heading: "Skills and tools"
+         Four skill cards with meters, then a row of skill tags.
+         Classes: .skills-grid, .skill-card, .skill-top, .skill-name,
+                  .skill-value, .meter, .meter-fill, .fill-python, .fill-html,
+                  .fill-css, .fill-agents, .skill-caption, .skill-tags
+         ====================================================================== -->
     <section id="skills" class="section">
       <div class="container">
 
@@ -538,9 +513,13 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         05 — CONTACT
-         ========================================================================= -->
+    <!-- ======================================================================
+         PART 10 — HEADING: CONTACT
+         Visible heading: "Let's build something together"
+         Four contact cards (email, phone, GitHub, LinkedIn) and one button.
+         Classes: .contact, .contact-links, .contact-link, .contact-label,
+                  .contact-value, .contact-cta
+         ====================================================================== -->
     <section id="contact" class="section">
       <div class="container contact">
 
@@ -586,9 +565,11 @@
 
   </main>
 
-  <!-- =========================================================================
-       FOOTER
-       ========================================================================= -->
+  <!-- ========================================================================
+       PART 11 — FOOTER
+       Copyright line on the left, three links on the right.
+       Classes: .footer, .footer-inner, .footer-links
+       ======================================================================== -->
   <footer class="footer">
     <div class="container footer-inner">
       <p>© 2026 B.V.M Aarush Raj. Built with HTML and CSS, no JavaScript.</p>
