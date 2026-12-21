@@ -11,8 +11,9 @@ in `index.html` and `styles.css`.
 
 ## The door — Part 1: Head (HTML only)
 
-The `<head>` block gives the page its title, a short description, three fonts and
-the link to `styles.css`.
+The `<head>` block gives the page its title, a short description, three fonts
+and the link to `styles.css`. The fonts are Unbounded for headings, Sora for body
+text, and Chakra Petch for small labels and code.
 
 - **CSS used:** none.
 - **Skill shown:** clean page setup.
@@ -69,12 +70,12 @@ moving element of the page. It is built in layers:
 ## Stop 3 — Part 6: About (the gold estate theme)
 
 The section uses a gold theme: a gold gradient title, ledger-paper lines on the
-cards, a spinning gold coin in the heading, and a floating blueprint window.
+cards, a spinning gold coin in the heading, and a floating stack of gold coins.
 
-The blueprint (`.estate-blueprint`) is the interactive ornament of this section,
-like the code window in the hero. The wrapper floats with `@keyframes plan-float`.
-Inside are three small CSS-drawn towers and a round gold seal. On hover the
-window lifts, tilts, glows, and the towers grow taller.
+The coin stack (`.coin-stack`) is the interactive ornament of this section, like
+the code window in the hero. It floats with `@keyframes stack-float`. Three
+columns of coins are drawn with a repeating gold gradient, with twinkling sparks
+around them. On hover the stack glows brighter and each column grows taller.
 
 On the left: a short intro and one collapsible drawer. The drawer uses the HTML
 tags `<details>` and `<summary>`. The browser opens and closes it; there is no
@@ -176,8 +177,8 @@ story names; the themes are shown through colours and ornaments only.
 - **Hero — deep space.** The base space theme: Star Stream, constellations,
   and the floating code window with halo rings.
 - **About — gold estate.** Gold gradient title, ledger-paper lines on the cards,
-  a spinning gold coin, a floating blueprint window with growing towers, and
-  gold drawers.
+  a spinning gold coin, a floating coin stack with growing columns, and gold
+  drawers.
 - **Education — violet aether.** Violet palette, a rotating rune wheel behind
   the timeline, glowing dots, and `Stage 01` to `Stage 03` labels.
 - **Projects — forge.** Orange palette, rising embers behind the cards, spark
@@ -198,8 +199,10 @@ story names; the themes are shown through colours and ornaments only.
 - **Pseudo-elements (`::before`, `::after`):** corner brackets, the `+` key, the
   timeline line, the arrow markers.
 - **`@keyframes`:** float, halo, shoot, twinkle, pulse, fade-up, panel open,
-  meter growth, the top progress bar, coin spin, gate spin, scan sweep, blueprint
-  float, ember rise and orb float.
+  meter growth, the top progress bar, coin spin, gate spin, scan sweep, coin
+  stack float, ember rise and orb float.
+- **Fonts:** Unbounded for headings, Sora for body text, Chakra Petch for labels,
+  chips and code.
 - **Scroll-linked animation (`animation-timeline`):** movement tied to the
   scroll position. The `@supports` check means browsers without this feature show
   the normal, static view.
@@ -220,7 +223,7 @@ As the visitor scrolls, CSS moves things: the top bar fills, the code window
 floats, the halo rings expand and the skill meters grow. The drawers open with a
 built-in HTML tag called `<details>`. One attribute, `name="projects"`, makes
 only one project drawer open at a time. Each section has its own look: deep space
-in the hero, a gold estate with a floating blueprint in About, a violet aether
+in the hero, a gold estate with a floating coin stack in About, a violet aether
 wheel in Education, a forge with rising embers in Projects, a lime HUD in Skills,
 and a floating message crystal in Contact. The page shows my skills in Python,
 HTML, CSS and AI Agents, and my work in AgriTech, robotics and voice AI."

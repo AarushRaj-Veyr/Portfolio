@@ -42,9 +42,9 @@
 
   --radius: 8px; /* near-square corners for window cards */
 
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: 'Unbounded', 'Space Grotesk', sans-serif;
+  --font-body: 'Sora', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Chakra Petch', 'JetBrains Mono', monospace;
 }
 
 
@@ -71,7 +71,8 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
-  line-height: 1.15;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -304,6 +305,8 @@ a {
   text-decoration: none;
   font-family: var(--font-heading);
   font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
@@ -321,13 +324,17 @@ a {
 
 .nav-links {
   display: flex;
-  gap: 1.6rem;
+  gap: 1.3rem;
 }
 
 .nav-links a {
   position: relative;
   text-decoration: none;
-  font-size: 0.92rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
   transition: color 0.25s ease;
 }
@@ -364,7 +371,11 @@ a {
   border: 1px solid var(--border);
   border-radius: 999px;
   text-decoration: none;
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   white-space: nowrap;
   transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -409,8 +420,9 @@ a {
 .hero-note {
   margin-bottom: 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cyan);
   text-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
@@ -447,8 +459,9 @@ a {
 
 .hero h1 {
   margin: 1.4rem 0 1rem;
-  font-size: clamp(2.6rem, 6vw, 4.4rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 4.6vw, 3.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
 /* Gradient text: the background is clipped to the shape of the letters. */
@@ -655,15 +668,17 @@ a {
 .section-label {
   margin-bottom: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--cyan);
 }
 
 .section-title {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.22;
 }
 
 .section-lead {
@@ -752,7 +767,8 @@ a {
 
 .card h3 {
   margin-bottom: 0.45rem;
-  font-size: 1.15rem;
+  font-size: 1rem;
+  line-height: 1.3;
 }
 
 .card p {
@@ -1014,7 +1030,7 @@ a {
 }
 
 .edu-school {
-  font-size: 1.35rem;
+  font-size: 1.15rem;
 }
 
 
@@ -1067,7 +1083,7 @@ a {
 }
 
 .hack-card h3 {
-  font-size: 1.35rem;
+  font-size: 1.15rem;
 }
 
 .hack-details {
@@ -1323,7 +1339,11 @@ a {
 
 .footer-links a {
   text-decoration: none;
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
   transition: color 0.25s ease;
 }
@@ -1444,138 +1464,98 @@ a {
   animation: coin-spin 7s linear infinite;
 }
 
-/* Floating blueprint window: the interactive ornament of the About heading.
-   The window floats with the "plan-float" keyframe. On hover it lifts, tilts,
-   glows, and the towers grow taller. All with CSS only. */
-.estate-blueprint {
-  position: relative;
-  width: 14rem;
-  padding: 0.7rem;
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  border-radius: var(--radius);
-  background:
-    linear-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 100% 1.1rem,
-    linear-gradient(90deg, rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 1.1rem 100%,
-    linear-gradient(180deg, rgba(40, 29, 8, 0.92), rgba(15, 12, 20, 0.95));
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), 0 0 26px rgba(251, 191, 36, 0.16);
-  animation: plan-float 5.5s ease-in-out infinite;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.estate-blueprint:hover {
-  transform: translateY(-5px) rotate(-1.5deg) scale(1.02);
-  border-color: rgba(251, 191, 36, 0.85);
-  box-shadow: 0 22px 42px rgba(0, 0, 0, 0.5), 0 0 36px rgba(251, 191, 36, 0.32);
-}
-
-.estate-blueprint::before,
-.estate-blueprint::after {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--gold);
-  opacity: 0.8;
-}
-
-.estate-blueprint::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-.estate-blueprint::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
-
-.bp-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding-bottom: 0.5rem;
-  margin-bottom: 0.55rem;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.2);
-}
-
-.bp-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.bp-dot:nth-child(2) { opacity: 0.65; }
-.bp-dot:nth-child(3) { opacity: 0.4; }
-
-.bp-title {
-  margin-left: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  color: #fcd34d;
-}
-
-.bp-body {
+/* Floating coin stack: the moving ornament of the About heading.
+   The stack floats with the "stack-float" keyframe. On hover it glows and
+   each column of coins grows taller. All with CSS only. */
+.coin-stack {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 0.45rem;
-  height: 5.2rem;
-  padding: 0.5rem;
-  border: 1px dashed rgba(251, 191, 36, 0.35);
-  border-radius: 4px;
-  overflow: hidden;
+  gap: 0.4rem;
+  width: 11rem;
+  height: 7.2rem;
+  padding-bottom: 0.5rem;
+  animation: stack-float 5.5s ease-in-out infinite;
+  transition: filter 0.3s ease;
 }
 
-/* Three simple towers drawn with CSS gradients */
-.bp-tower {
+/* Soft gold glow under the stack */
+.coin-stack::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.1rem;
+  width: 9rem;
+  height: 1.4rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(251, 191, 36, 0.45), transparent 70%);
+  filter: blur(5px);
+}
+
+.coin-stack:hover { filter: brightness(1.12); }
+
+/* Each column is a stack of coins drawn with a repeating gold gradient */
+.coin-col {
+  position: relative;
+  z-index: 1;
   display: block;
-  width: 2rem;
-  border: 1px solid rgba(251, 191, 36, 0.75);
-  border-bottom: 0;
-  border-radius: 2px 2px 0 0;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 4px, rgba(251, 191, 36, 0.4) 4px 6px),
-    repeating-linear-gradient(180deg, transparent 0 6px, rgba(251, 191, 36, 0.4) 6px 8px),
-    linear-gradient(180deg, rgba(251, 191, 36, 0.25), rgba(251, 191, 36, 0.05));
+  width: 2.8rem;
+  border-radius: 40% 40% 30% 30% / 14% 14% 10% 10%;
+  background: repeating-linear-gradient(180deg,
+    #fef3c7 0 2px,
+    #fbbf24 2px 5px,
+    #d97706 5px 7px,
+    #92400e 7px 8px);
+  border-top: 2px solid #fef3c7;
+  box-shadow:
+    inset -0.45rem 0 0.6rem rgba(120, 53, 15, 0.5),
+    inset 0.3rem 0 0.5rem rgba(255, 255, 255, 0.3),
+    0 8px 16px rgba(0, 0, 0, 0.4);
   transform-origin: bottom;
   transition: transform 0.35s ease;
 }
 
-.bp-tower-1 { height: 2.4rem; }
-.bp-tower-2 { height: 4rem; }
-.bp-tower-3 { height: 3.2rem; }
+.coin-col-1 { height: 2rem; }
+.coin-col-2 { height: 4.4rem; transition-delay: 0.05s; }
+.coin-col-3 { height: 3.1rem; transition-delay: 0.1s; }
 
-.estate-blueprint:hover .bp-tower { transform: scaleY(1.12); }
+.coin-stack:hover .coin-col { transform: scaleY(1.12); }
 
-.bp-seal {
+/* Small twinkling sparks around the coins */
+.coin-spark {
   position: absolute;
-  right: 0.45rem;
-  bottom: 0.45rem;
-  display: grid;
-  place-items: center;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fef3c7, #fbbf24 55%, #b45309 100%);
-  color: #3b2606;
-  font-size: 0.7rem;
-  font-weight: 700;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+  color: #fde68a;
+  font-size: 0.9rem;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(253, 230, 138, 0.9);
+  animation: twinkle 2.8s ease-in-out infinite;
 }
 
-/* On desktop the blueprint floats at the right of the About heading. */
+.coin-spark::before { content: "\2726"; }
+
+.spark-1 { top: 0.2rem; left: 0.6rem; }
+.spark-2 { top: 1.3rem; right: 0.4rem; font-size: 0.7rem; animation-delay: 0.9s; }
+.spark-3 { top: 3.6rem; left: 0; font-size: 0.6rem; animation-delay: 1.7s; }
+
+/* On desktop the coin stack floats at the right of the About heading. */
 @media (min-width: 901px) {
   .theme-estate .section-head {
     position: relative;
-    padding-right: 17rem;
+    padding-right: 13rem;
   }
 
-  .theme-estate .estate-blueprint {
+  .theme-estate .coin-stack {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: 0.2rem;
+    right: 1rem;
   }
 }
 
 @media (max-width: 900px) {
-  .theme-estate .estate-blueprint {
-    margin-top: 1.2rem;
-    max-width: 16rem;
+  .theme-estate .coin-stack {
+    margin-top: 1rem;
   }
 }
 
@@ -2037,8 +2017,8 @@ a {
   60%, 100% { transform: translateX(100%); }
 }
 
-/* The About blueprint floats gently up and down. */
-@keyframes plan-float {
+/* The About coin stack floats gently up and down. */
+@keyframes stack-float {
   0%, 100% { translate: 0 0; }
   50%      { translate: 0 -10px; }
 }
