@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio styles — B.V.M Aarush Raj (space theme, one manhwa world per section)
+   Portfolio styles — B.V.M Aarush Raj (space theme, one theme per section)
    --------------------------------------------------------------------------
    Contents (the same order as the parts in index.html)
    01. Variables
@@ -19,7 +19,7 @@
    15. Heading: Skills — Part 9
    16. Heading: Contact — Part 10
    17. Footer — Part 11
-   18. Manhwa worlds (one story theme per section)
+   18. Section themes (one story theme per section)
    19. Keyframes (animations)
    20. Responsive (smaller screens)
    21. Reduced motion
@@ -404,7 +404,6 @@ a {
 .hero-text > *:nth-child(4) { animation-delay: 0.22s; }
 .hero-text > *:nth-child(5) { animation-delay: 0.28s; }
 .hero-text > *:nth-child(6) { animation-delay: 0.34s; }
-.hero-text > *:nth-child(7) { animation-delay: 0.4s; }
 
 /* Small mono note above the hero badge. */
 .hero-note {
@@ -467,13 +466,8 @@ a {
 
 .hero-bio {
   max-width: 34rem;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
   color: var(--muted);
-}
-
-/* Story chip above the hero buttons */
-.hero-tags {
-  margin-bottom: 1.6rem;
 }
 
 .hero-buttons {
@@ -1340,36 +1334,13 @@ a {
 
 
 /* ==========================================================================
-   18. MANHWA WORLDS — one story theme per section
+   18. SECTION THEMES — one story theme per section
    Each section has a theme class, for example "theme-estate". The base space
-   look comes from Omniscient Reader's Viewpoint (ORV). The other sections
-   each take colours and small ornaments from one manhwa. All decoration is
-   CSS only.
+   look (Star Stream) stays in the hero. The other sections take colours and
+   small ornaments from one story each. All decoration is CSS only.
    ========================================================================== */
 
-/* Story chip: names the manhwa that inspires the section */
-.story-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.22rem 0.7rem;
-  border: 1px solid var(--story-line, var(--border));
-  border-radius: 999px;
-  background: rgba(12, 16, 34, 0.6);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--story-text, var(--muted));
-  white-space: nowrap;
-}
-
-.story-tag::before {
-  content: "\2726"; /* four-point star */
-  color: var(--story-mark, var(--cyan));
-}
-
-/* Row that holds the episode label and the story chip */
+/* Row that holds the episode label and an optional ornament */
 .section-label-row {
   display: flex;
   flex-wrap: wrap;
@@ -1382,20 +1353,21 @@ a {
   margin-bottom: 0;
 }
 
-/* One small colour set for the story chip in each world */
-.theme-orv    { --story-mark: #fbbf24; --story-text: #fde68a; --story-line: rgba(251, 191, 36, 0.35); }
-.theme-estate { --story-mark: #fbbf24; --story-text: #fde68a; --story-line: rgba(251, 191, 36, 0.35); }
-.theme-hunter { --story-mark: #60a5fa; --story-text: #bfdbfe; --story-line: rgba(96, 165, 250, 0.4); }
-.theme-tower  { --story-mark: #2dd4bf; --story-text: #99f6e4; --story-line: rgba(45, 212, 191, 0.4); }
-.theme-nano   { --story-mark: #a3e635; --story-text: #d9f99d; --story-line: rgba(163, 230, 53, 0.4); }
-.theme-plum   { --story-mark: #fb7185; --story-text: #fecdd3; --story-line: rgba(251, 113, 133, 0.4); }
 
-
-/* --- About: The Greatest Estate Developer (gold and ledger paper) --- */
+/* --- About: gold estate theme (ledger paper, coin and floating blueprint) --- */
 .theme-estate .section-label { color: var(--gold); }
+
+/* Gold gradient title */
+.theme-estate .section-title {
+  background: linear-gradient(100deg, #fef3c7 0%, #fbbf24 48%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 .theme-estate .card {
   border-color: rgba(251, 191, 36, 0.26);
+  border-top: 2px solid rgba(251, 191, 36, 0.55);
   background:
     repeating-linear-gradient(180deg, transparent 0 2.15rem, rgba(251, 191, 36, 0.06) 2.15rem calc(2.15rem + 1px)),
     linear-gradient(180deg, rgba(32, 24, 8, 0.78), rgba(13, 12, 22, 0.88));
@@ -1403,6 +1375,7 @@ a {
 
 .theme-estate .card:hover {
   border-color: rgba(251, 191, 36, 0.6);
+  border-top-color: var(--gold);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 26px rgba(251, 191, 36, 0.2);
 }
 
@@ -1471,118 +1444,295 @@ a {
   animation: coin-spin 7s linear infinite;
 }
 
+/* Floating blueprint window: the interactive ornament of the About heading.
+   The window floats with the "plan-float" keyframe. On hover it lifts, tilts,
+   glows, and the towers grow taller. All with CSS only. */
+.estate-blueprint {
+  position: relative;
+  width: 14rem;
+  padding: 0.7rem;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 100% 1.1rem,
+    linear-gradient(90deg, rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 1.1rem 100%,
+    linear-gradient(180deg, rgba(40, 29, 8, 0.92), rgba(15, 12, 20, 0.95));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), 0 0 26px rgba(251, 191, 36, 0.16);
+  animation: plan-float 5.5s ease-in-out infinite;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
 
-/* --- Education: Solo Leveling (blue gate and level labels) --- */
-.theme-hunter {
+.estate-blueprint:hover {
+  transform: translateY(-5px) rotate(-1.5deg) scale(1.02);
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow: 0 22px 42px rgba(0, 0, 0, 0.5), 0 0 36px rgba(251, 191, 36, 0.32);
+}
+
+.estate-blueprint::before,
+.estate-blueprint::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--gold);
+  opacity: 0.8;
+}
+
+.estate-blueprint::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.estate-blueprint::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+
+.bp-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.bp-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.bp-dot:nth-child(2) { opacity: 0.65; }
+.bp-dot:nth-child(3) { opacity: 0.4; }
+
+.bp-title {
+  margin-left: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: #fcd34d;
+}
+
+.bp-body {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 5.2rem;
+  padding: 0.5rem;
+  border: 1px dashed rgba(251, 191, 36, 0.35);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Three simple towers drawn with CSS gradients */
+.bp-tower {
+  display: block;
+  width: 2rem;
+  border: 1px solid rgba(251, 191, 36, 0.75);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(251, 191, 36, 0.4) 4px 6px),
+    repeating-linear-gradient(180deg, transparent 0 6px, rgba(251, 191, 36, 0.4) 6px 8px),
+    linear-gradient(180deg, rgba(251, 191, 36, 0.25), rgba(251, 191, 36, 0.05));
+  transform-origin: bottom;
+  transition: transform 0.35s ease;
+}
+
+.bp-tower-1 { height: 2.4rem; }
+.bp-tower-2 { height: 4rem; }
+.bp-tower-3 { height: 3.2rem; }
+
+.estate-blueprint:hover .bp-tower { transform: scaleY(1.12); }
+
+.bp-seal {
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fef3c7, #fbbf24 55%, #b45309 100%);
+  color: #3b2606;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+}
+
+/* On desktop the blueprint floats at the right of the About heading. */
+@media (min-width: 901px) {
+  .theme-estate .section-head {
+    position: relative;
+    padding-right: 17rem;
+  }
+
+  .theme-estate .estate-blueprint {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .theme-estate .estate-blueprint {
+    margin-top: 1.2rem;
+    max-width: 16rem;
+  }
+}
+
+
+/* --- Education: aether theme (violet rune wheel and growth stages) --- */
+.theme-aether {
   position: relative;
   overflow: hidden;
 }
 
-.theme-hunter .container {
+.theme-aether .container {
   position: relative;
   z-index: 1;
 }
 
-.theme-hunter .section-label { color: #93c5fd; }
+.theme-aether .section-label { color: #d8b4fe; }
 
-/* Blue dungeon gate behind the timeline */
-.hunter-gate {
+/* Violet aether wheel behind the timeline */
+.aether-wheel {
   position: absolute;
   top: 14%;
   right: 2%;
   width: 17rem;
   height: 17rem;
   border-radius: 50%;
-  border: 1px dashed rgba(96, 165, 250, 0.3);
-  box-shadow: 0 0 70px rgba(59, 130, 246, 0.18), inset 0 0 60px rgba(59, 130, 246, 0.12);
+  border: 1px dashed rgba(192, 132, 252, 0.35);
+  box-shadow: 0 0 70px rgba(168, 85, 247, 0.2), inset 0 0 60px rgba(168, 85, 247, 0.14);
   pointer-events: none;
 }
 
-.hunter-gate::before {
+.aether-wheel::before {
   content: "";
   position: absolute;
   inset: 1rem;
   border-radius: 50%;
   border: 2px solid transparent;
-  border-top-color: rgba(96, 165, 250, 0.8);
-  border-right-color: rgba(129, 140, 248, 0.45);
+  border-top-color: rgba(192, 132, 252, 0.85);
+  border-right-color: rgba(240, 171, 252, 0.45);
   animation: gate-spin 14s linear infinite;
 }
 
-.hunter-gate::after {
+.aether-wheel::after {
   content: "";
   position: absolute;
   inset: 3.4rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.4), rgba(30, 58, 138, 0.12) 55%, transparent 72%);
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.45), rgba(88, 28, 135, 0.14) 55%, transparent 72%);
   animation: gate-pulse 4s ease-in-out infinite;
 }
 
-.theme-hunter .card {
-  border-color: rgba(96, 165, 250, 0.25);
-  background: linear-gradient(180deg, rgba(15, 27, 58, 0.8), rgba(8, 12, 28, 0.88));
+.theme-aether .card {
+  border-color: rgba(192, 132, 252, 0.26);
+  background: linear-gradient(180deg, rgba(31, 18, 58, 0.82), rgba(10, 10, 26, 0.9));
 }
 
-.theme-hunter .card:hover {
-  border-color: rgba(96, 165, 250, 0.6);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(96, 165, 250, 0.22);
+.theme-aether .card:hover {
+  border-color: rgba(192, 132, 252, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(192, 132, 252, 0.24);
 }
 
-.theme-hunter .card::before,
-.theme-hunter .card::after { border-color: #60a5fa; }
+.theme-aether .card::before,
+.theme-aether .card::after { border-color: #c084fc; }
 
-.theme-hunter .timeline::before {
-  background: linear-gradient(180deg, #6366f1, rgba(96, 165, 250, 0.3) 50%, #60a5fa);
+.theme-aether .timeline::before {
+  background: linear-gradient(180deg, #a855f7, rgba(192, 132, 252, 0.3) 50%, #f0abfc);
 }
 
-.theme-hunter .timeline-dot {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(96, 165, 250, 0.85);
+.theme-aether .timeline-dot {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(192, 132, 252, 0.85);
 }
 
-.theme-hunter .timeline-item.current .timeline-dot {
-  border-color: #bfdbfe;
-  box-shadow: 0 0 0 4px var(--bg), 0 0 22px rgba(147, 197, 253, 0.95);
+.theme-aether .timeline-item.current .timeline-dot {
+  border-color: #f5d0fe;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 22px rgba(240, 171, 252, 0.95);
   animation: dot-pulse 2s ease-in-out infinite;
 }
 
-.theme-hunter .timeline-item.current .edu-card {
-  border-color: rgba(96, 165, 250, 0.55);
-  box-shadow: 0 0 32px rgba(59, 130, 246, 0.2);
+.theme-aether .timeline-item.current .edu-card {
+  border-color: rgba(192, 132, 252, 0.55);
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.22);
 }
 
-.theme-hunter .edu-level { color: #93c5fd; }
+.theme-aether .edu-level { color: #d8b4fe; }
 
-.theme-hunter .edu-step {
-  color: #bfdbfe;
+.theme-aether .edu-step {
+  color: #f0abfc;
   letter-spacing: 0.16em;
 }
 
-.theme-hunter .badge-current {
-  background: linear-gradient(120deg, #60a5fa, #a5b4fc);
-  color: #081226;
-  box-shadow: 0 0 16px rgba(96, 165, 250, 0.55);
+.theme-aether .badge-current {
+  background: linear-gradient(120deg, #c084fc, #f0abfc);
+  color: #1e0a33;
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.55);
 }
 
 
-/* --- Projects: Tower of God (each project is a floor on the climb) --- */
-.theme-tower .section-label { color: #5eead4; }
-
-.theme-tower .card {
-  border-top: 2px solid rgba(45, 212, 191, 0.55);
-  background: linear-gradient(180deg, rgba(9, 32, 34, 0.78), rgba(7, 14, 24, 0.9));
+/* --- Projects: forge theme (embers, crafted items and orange glow) --- */
+.theme-forge {
+  position: relative;
+  overflow: hidden;
 }
 
-.theme-tower .card:hover {
-  border-color: rgba(45, 212, 191, 0.65);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(45, 212, 191, 0.22);
+.theme-forge .container {
+  position: relative;
+  z-index: 1;
 }
 
-.theme-tower .card::before,
-.theme-tower .card::after { border-color: #2dd4bf; }
+.theme-forge .section-label { color: #fdba74; }
 
-/* Floor chip at the top of each project card */
-.theme-tower .floor-chip {
+/* Rising embers behind the cards */
+.ember-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ember {
+  position: absolute;
+  bottom: 4rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, #f97316 65%, transparent 75%);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.7);
+  opacity: 0;
+  animation: ember-rise 7s linear infinite;
+}
+
+.ember:nth-child(1) { left: 10%; animation-delay: 0s; }
+.ember:nth-child(2) { left: 26%; animation-delay: -2.5s; animation-duration: 9s; }
+.ember:nth-child(3) { left: 44%; animation-delay: -4.5s; animation-duration: 6.5s; }
+.ember:nth-child(4) { left: 63%; animation-delay: -1.2s; animation-duration: 8s; }
+.ember:nth-child(5) { left: 79%; animation-delay: -5.5s; animation-duration: 7.5s; }
+.ember:nth-child(6) { left: 93%; animation-delay: -3.4s; animation-duration: 9.5s; }
+
+.theme-forge .card {
+  border-color: rgba(251, 146, 60, 0.28);
+  border-top: 2px solid rgba(249, 115, 22, 0.65);
+  background:
+    radial-gradient(70% 55% at 50% 110%, rgba(249, 115, 22, 0.2), transparent 70%),
+    linear-gradient(180deg, rgba(44, 20, 9, 0.82), rgba(14, 10, 18, 0.92));
+}
+
+.theme-forge .card:hover {
+  border-color: rgba(251, 146, 60, 0.65);
+  border-top-color: #fb923c;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(249, 115, 22, 0.25);
+}
+
+.theme-forge .card::before,
+.theme-forge .card::after { border-color: #fb923c; }
+
+/* Crafted chip at the top of each project card */
+.theme-forge .craft-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -1591,70 +1741,65 @@ a {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #5eead4;
+  color: #fdba74;
 }
 
-.theme-tower .floor-chip::before {
-  content: "\25B2"; /* small up arrow: the climb */
-  font-size: 0.55rem;
+.theme-forge .craft-chip::before {
+  content: "\2726"; /* spark */
+  color: #fcd34d;
+  font-size: 0.6rem;
 }
 
-.theme-tower .hack-domain {
-  color: #99f6e4;
+.theme-forge .hack-domain {
+  color: #fed7aa;
   opacity: 0.8;
 }
 
-.theme-tower .hack-details { border-top-color: rgba(45, 212, 191, 0.18); }
+.theme-forge .hack-details { border-top-color: rgba(251, 146, 60, 0.2); }
 
-.theme-tower .hack-details summary {
-  border-color: rgba(45, 212, 191, 0.32);
-  background: linear-gradient(180deg, rgba(12, 48, 48, 0.85), rgba(7, 16, 26, 0.92));
-  color: #5eead4;
+.theme-forge .hack-details summary {
+  border-color: rgba(251, 146, 60, 0.34);
+  background: linear-gradient(180deg, rgba(72, 34, 12, 0.85), rgba(24, 12, 8, 0.92));
+  color: #fdba74;
 }
 
-.theme-tower .hack-details summary:hover {
-  border-color: rgba(45, 212, 191, 0.75);
-  box-shadow: 0 0 18px rgba(45, 212, 191, 0.22), inset 0 0 16px rgba(45, 212, 191, 0.1);
+.theme-forge .hack-details summary:hover {
+  border-color: rgba(251, 146, 60, 0.75);
+  box-shadow: 0 0 18px rgba(251, 146, 60, 0.24), inset 0 0 16px rgba(251, 146, 60, 0.12);
 }
 
-.theme-tower .hack-details summary:focus-visible { outline-color: #2dd4bf; }
-.theme-tower .win-tag { text-shadow: 0 0 10px rgba(45, 212, 191, 0.85); }
+.theme-forge .hack-details summary:focus-visible { outline-color: #fb923c; }
+.theme-forge .win-tag { text-shadow: 0 0 10px rgba(251, 146, 60, 0.85); }
 
-.theme-tower .hack-details summary::after {
-  border-color: rgba(45, 212, 191, 0.45);
-  background: rgba(45, 212, 191, 0.08);
+.theme-forge .hack-details summary::after {
+  border-color: rgba(251, 146, 60, 0.45);
+  background: rgba(251, 146, 60, 0.08);
 }
 
-.theme-tower .hack-details[open] summary {
-  border-color: rgba(45, 212, 191, 0.65);
-  color: #ccfbf1;
+.theme-forge .hack-details[open] summary {
+  border-color: rgba(251, 146, 60, 0.65);
+  color: #ffedd5;
 }
 
-.theme-tower .hack-details[open] summary::after {
-  border-color: #2dd4bf;
-  background: #2dd4bf;
-  color: #04211e;
-  box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
+.theme-forge .hack-details[open] summary::after {
+  border-color: #fb923c;
+  background: #fb923c;
+  color: #2a1206;
+  box-shadow: 0 0 14px rgba(251, 146, 60, 0.55);
 }
 
-.theme-tower .hack-details-body {
-  border-color: rgba(45, 212, 191, 0.2);
-  border-left-color: #2dd4bf;
-  background: linear-gradient(180deg, rgba(8, 30, 32, 0.72), rgba(6, 12, 22, 0.88));
-  box-shadow: inset 0 0 28px rgba(45, 212, 191, 0.06);
+.theme-forge .hack-details-body {
+  border-color: rgba(251, 146, 60, 0.22);
+  border-left-color: #fb923c;
+  background: linear-gradient(180deg, rgba(40, 20, 10, 0.74), rgba(8, 10, 18, 0.9));
+  box-shadow: inset 0 0 28px rgba(251, 146, 60, 0.06);
 }
 
-.theme-tower .hack-details-body h4 { color: #5eead4; }
-.theme-tower .hack-details-body li::before { color: #2dd4bf; }
-
-/* On wide screens each card sits one step higher than the last, like floors */
-@media (min-width: 1000px) {
-  .theme-tower .hack-card:nth-child(2) { margin-top: 1.7rem; }
-  .theme-tower .hack-card:nth-child(3) { margin-top: 3.4rem; }
-}
+.theme-forge .hack-details-body h4 { color: #fdba74; }
+.theme-forge .hack-details-body li::before { color: #fb923c; }
 
 
-/* --- Skills: Nano Machine (lime scan bars and a small core) --- */
+/* --- Skills: lime HUD (scan bars and a small core) --- */
 .theme-nano .section-label { color: #a3e635; }
 
 .theme-nano .card {
@@ -1722,109 +1867,93 @@ a {
 }
 
 
-/* --- Contact: Return of the Mount Hua Sect (plum branch and petals) --- */
-.theme-plum {
+/* --- Contact: crystal theme (floating message orb, silver-blue and gold) --- */
+.theme-crystal { position: relative; }
+
+.theme-crystal .section-label { color: #bfdbfe; }
+
+.theme-crystal .section-title {
+  background: linear-gradient(100deg, #ffffff 0%, #bfdbfe 45%, #fcd34d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The orb sits above the heading like a glowing message crystal. */
+.contact-orb {
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.message-orb {
   position: relative;
-  overflow: hidden;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 6%, transparent 24%),
+    conic-gradient(from 210deg, #fde68a, #bae6fd, #e0f2fe, #fcd34d, #93c5fd, #fde68a);
+  box-shadow: inset -0.5rem -0.5rem 1rem rgba(30, 58, 138, 0.45), 0 0 32px rgba(147, 197, 253, 0.55), 0 0 60px rgba(251, 191, 36, 0.2);
+  animation: orb-float 5s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.theme-plum .container {
-  position: relative;
-  z-index: 1;
+.message-orb:hover {
+  transform: scale(1.07);
+  box-shadow: inset -0.5rem -0.5rem 1rem rgba(30, 58, 138, 0.4), 0 0 40px rgba(147, 197, 253, 0.75), 0 0 80px rgba(251, 191, 36, 0.3);
 }
 
-.theme-plum .section-label { color: #fda4af; }
-.theme-plum .section-label-row { justify-content: center; }
-
-.theme-plum .section-title {
-  color: #ffe4e6;
-  text-shadow: 0 0 26px rgba(251, 113, 133, 0.25);
+.message-orb::before {
+  content: "";
+  position: absolute;
+  inset: -0.7rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(191, 219, 254, 0.5);
+  animation: gate-spin 16s linear infinite;
 }
 
-.theme-plum .contact-link {
-  border-color: rgba(251, 113, 133, 0.28);
-  background: linear-gradient(180deg, rgba(48, 16, 28, 0.7), rgba(14, 10, 22, 0.88));
+.message-orb::after {
+  content: "\2726"; /* sparkle */
+  position: absolute;
+  top: -0.7rem;
+  right: -0.9rem;
+  color: #fde68a;
+  font-size: 1rem;
+  text-shadow: 0 0 10px rgba(253, 230, 138, 0.9);
+  animation: twinkle 3s ease-in-out infinite;
 }
 
-.theme-plum .contact-link:hover {
-  border-color: #fb7185;
-  box-shadow: 0 0 24px rgba(251, 113, 133, 0.2);
+.theme-crystal .contact-link {
+  border-color: rgba(147, 197, 253, 0.3);
+  background: linear-gradient(180deg, rgba(18, 32, 58, 0.78), rgba(10, 14, 26, 0.9));
 }
 
-.theme-plum .contact-link::before,
-.theme-plum .contact-link::after { border-color: #fb7185; }
+.theme-crystal .contact-link:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 0 26px rgba(147, 197, 253, 0.24);
+}
 
-.theme-plum .contact-label { color: #fda4af; }
+.theme-crystal .contact-link::before,
+.theme-crystal .contact-link::after { border-color: #fcd34d; }
 
-.theme-plum .contact-label::before {
-  content: "\2740"; /* blossom mark */
+.theme-crystal .contact-label { color: #bfdbfe; }
+
+.theme-crystal .contact-label::before {
+  content: "\2726"; /* sparkle mark */
   margin-right: 0.4rem;
-  color: #fb7185;
+  color: #fcd34d;
 }
 
-.theme-plum .btn-primary {
-  background: linear-gradient(120deg, #fda4af, #fb7185);
-  color: #1f0a12;
-  box-shadow: 0 10px 30px rgba(251, 113, 133, 0.35);
+.theme-crystal .btn-primary {
+  background: linear-gradient(120deg, #e0f2fe, #93c5fd);
+  color: #081226;
+  box-shadow: 0 10px 30px rgba(147, 197, 253, 0.35);
 }
 
-.theme-plum .btn-primary:hover {
-  box-shadow: 0 14px 40px rgba(251, 113, 133, 0.5);
+.theme-crystal .btn-primary:hover {
+  box-shadow: 0 14px 40px rgba(147, 197, 253, 0.55);
 }
-
-/* Falling petals: decorative only, behind the cards */
-.petal-field {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.petal {
-  position: absolute;
-  top: -2rem;
-  width: 0.7rem;
-  height: 0.55rem;
-  border-radius: 60% 40% 60% 40%;
-  background: linear-gradient(135deg, #fecdd3, #fb7185);
-  opacity: 0;
-  animation: petal-fall 9s linear infinite;
-}
-
-.petal:nth-child(1) { left: 8%;  animation-delay: 0s; }
-.petal:nth-child(2) { left: 24%; animation-delay: -3s;   animation-duration: 11s; }
-.petal:nth-child(3) { left: 41%; animation-delay: -6s;   animation-duration: 8s; }
-.petal:nth-child(4) { left: 62%; animation-delay: -1.5s; animation-duration: 12s; }
-.petal:nth-child(5) { left: 78%; animation-delay: -4.5s; }
-.petal:nth-child(6) { left: 92%; animation-delay: -7.5s; animation-duration: 10s; }
-
-/* Plum branch, top right of the Contact section */
-.plum-branch {
-  position: absolute;
-  top: 1rem;
-  right: 1.5rem;
-  z-index: 0;
-  width: 15rem;
-  height: auto;
-  opacity: 0.75;
-  pointer-events: none;
-  transform-origin: 90% 10%;
-  animation: branch-sway 7s ease-in-out infinite alternate;
-}
-
-.plum-branch .branch {
-  fill: none;
-  stroke: rgba(251, 113, 133, 0.5);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.plum-branch .blossom circle { fill: rgba(253, 164, 175, 0.85); }
-.plum-branch .blossom-light circle { fill: rgba(254, 205, 211, 0.6); }
-.plum-branch .blossom-core,
-.plum-branch .blossom-light .blossom-core { fill: #fde68a; }
-.plum-branch .bud { fill: rgba(251, 113, 133, 0.6); }
 
 
 /* ==========================================================================
@@ -1882,7 +2011,7 @@ a {
   to   { background-position: 0 480px; }
 }
 
-/* Manhwa world animations */
+/* Section theme animations */
 @keyframes coin-spin {
   from { transform: rotateY(0deg); }
   to   { transform: rotateY(360deg); }
@@ -1899,8 +2028,8 @@ a {
 }
 
 @keyframes dot-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 12px rgba(147, 197, 253, 0.8); }
-  50%      { box-shadow: 0 0 0 4px var(--bg), 0 0 26px rgba(191, 219, 254, 1); }
+  0%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 12px rgba(216, 180, 254, 0.8); }
+  50%      { box-shadow: 0 0 0 4px var(--bg), 0 0 26px rgba(245, 208, 254, 1); }
 }
 
 @keyframes nano-sweep {
@@ -1908,16 +2037,24 @@ a {
   60%, 100% { transform: translateX(100%); }
 }
 
-@keyframes petal-fall {
-  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
-  10%  { opacity: 0.8; }
-  85%  { opacity: 0.7; }
-  100% { transform: translate3d(-4rem, 44rem, 0) rotate(320deg); opacity: 0; }
+/* The About blueprint floats gently up and down. */
+@keyframes plan-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
 }
 
-@keyframes branch-sway {
-  from { transform: rotate(-1.5deg); }
-  to   { transform: rotate(1.5deg); }
+/* Embers rise from the bottom of the Projects section. */
+@keyframes ember-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  12%  { opacity: 0.9; }
+  70%  { opacity: 0.6; }
+  100% { transform: translate3d(1.4rem, -26rem, 0) scale(1.1); opacity: 0; }
+}
+
+/* The Contact orb floats gently. */
+@keyframes orb-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -8px; }
 }
 
 
@@ -1954,18 +2091,12 @@ a {
     padding: 4rem 0;
   }
 
-  .hunter-gate {
+  .aether-wheel {
     width: 13rem;
     height: 13rem;
     right: -3rem;
     top: 1.5rem;
     opacity: 0.5;
-  }
-
-  .plum-branch {
-    width: 11rem;
-    right: -1rem;
-    opacity: 0.45;
   }
 }
 
@@ -2000,15 +2131,11 @@ a {
     opacity: 0.55;
   }
 
-  .hunter-gate {
+  .aether-wheel {
     width: 11rem;
     height: 11rem;
     right: -3.5rem;
     opacity: 0.4;
-  }
-
-  .plum-branch {
-    display: none;
   }
 }
 

@@ -66,7 +66,15 @@ moving element of the page. It is built in layers:
 - **Skills shown:** Web Development, CSS animation, Python (the code window),
   space theme.
 
-## Stop 3 — Part 6: About
+## Stop 3 — Part 6: About (the gold estate theme)
+
+The section uses a gold theme: a gold gradient title, ledger-paper lines on the
+cards, a spinning gold coin in the heading, and a floating blueprint window.
+
+The blueprint (`.estate-blueprint`) is the interactive ornament of this section,
+like the code window in the hero. The wrapper floats with `@keyframes plan-float`.
+Inside are three small CSS-drawn towers and a round gold seal. On hover the
+window lifts, tilts, glows, and the towers grow taller.
 
 On the left: a short intro and one collapsible drawer. The drawer uses the HTML
 tags `<details>` and `<summary>`. The browser opens and closes it; there is no
@@ -74,24 +82,29 @@ JavaScript.
 
 - The `+` key on the right is made with `summary::after { content: "+" }`.
 - When the drawer is open (`details[open]`), CSS rotates the key 45 degrees and
-  fills it cyan.
+  fills it gold.
 - On the right: three focus cards — Autonomous Drone Systems, Forward Deployed
   Engineering, Zero-to-One Products.
 
-- **CSS-only parts:** open/close drawer, rotating key, hover glow on cards.
+- **CSS-only parts:** float animation, hover lift and growth, open/close drawer,
+  rotating key, hover glow on cards.
 - **Skills shown:** Forward Deployed Engineering, Zero-to-One Products,
   robotics and drones.
 
-## Stop 4 — Part 7: Education timeline
+## Stop 4 — Part 7: Education timeline (the violet aether theme)
 
 An ordered list `<ol class="timeline">` holds three steps: Class 10th at B.S.R.K.V,
-Class 12th at Nine Education, and B.Tech CSE 1st Year at NST.
+Class 12th at Nine Education, and B.Tech CSE 1st Year at NST. Each step is a
+growth stage, marked `Stage 01` to `Stage 03`.
 
+- The section uses a violet palette. A rotating rune wheel (`.aether-wheel`)
+  glows behind the timeline; its outer ring spins and its centre pulses.
 - The vertical line is drawn by `.timeline::before`.
 - Each dot is `.timeline-dot`, placed on the line with `position: absolute`.
-- The last step has the class `current`, which gives a cyan glow and the
-  "Current" badge.
+- The last step has the class `current`, which gives a violet glow, a pulsing
+  dot and the "Current" badge.
 
+- **CSS-only parts:** rotating wheel, pulsing centre, gradient timeline, pulse.
 - **Skills shown:** clean content structure, CSS positioning, clear visual story.
 
 ## Stop 5 — Part 8: Projects and hackathons
@@ -106,12 +119,14 @@ Each card has its own collapsible drawer for the role. All three drawers have
 `name="projects"`. Because of that one attribute, the browser keeps only one
 drawer open at a time.
 
-The grid (`repeat(auto-fit, minmax(19rem, 1fr))`) puts cards side by side when
-there is room and stacks them on small screens. The cyan arrows before each line
-are made with `li::before`.
+The section uses a forge theme: orange borders and glow, rising embers behind
+the cards, and a small spark with `Forged 01` to `Forged 03` at the top of each
+card. The grid (`repeat(auto-fit, minmax(19rem, 1fr))`) puts cards side by side
+when there is room and stacks them on small screens. The orange arrows before
+each line are made with `li::before`.
 
-- **CSS-only parts:** shared single-open drawers, responsive grid, arrow markers,
-  hover lift on cards.
+- **CSS-only parts:** shared single-open drawers, responsive grid, rising embers,
+  arrow markers, hover lift on cards.
 - **Skills shown:** AgriTech Analytics and Python (Laabhsetu), Drone Swarm
   Planning and AI Agents (ResQLink), Voice AI Workflows and Rapid Prototyping
   (CareRelay), team collaboration and requirements-to-features thinking.
@@ -131,12 +146,17 @@ Python Scripting, Web Development and Zero-to-One Product.
 - **CSS-only parts:** meter widths, scroll-driven bar growth, tag hover glow.
 - **Skills shown:** Python, HTML, CSS, AI Agents and all eight tags.
 
-## Last stop — Part 10: Contact
+## Last stop — Part 10: Contact (the crystal theme)
+
+A floating message crystal (`.message-orb`) sits above the heading: a glowing
+sphere with a rotating dashed ring and a twinkling sparkle. On hover it grows
+a little and glows brighter. The section uses silver-blue and gold.
 
 Four links: email, phone, GitHub and LinkedIn. `mailto:` opens the mail app and
 `tel:` opens the phone dialer. A button invites the visitor to send an email.
 On small screens the cards stack in one column (below 560 px).
 
+- **CSS-only parts:** floating orb, rotating ring, sparkle, gradient title.
 - **Skills shown:** professional presentation, easy ways to connect.
 
 ## The way out — Part 11: Footer
@@ -147,25 +167,25 @@ continues".
 
 ---
 
-## The manhwa worlds (one story per stop)
+## The section themes (one story per stop)
 
 Each section has a theme class in `index.html`, for example `theme-estate`.
-A small story chip in each heading names the manhwa. The styles for all of them
-sit in CSS part 18.
+The styles for all of them sit in CSS part 18. The page does not print any
+story names; the themes are shown through colours and ornaments only.
 
-- **Hero — Omniscient Reader's Viewpoint.** The base space world: Star Stream,
-  constellations, and the floating code window with halo rings.
-- **About — The Greatest Estate Developer.** Gold colours, ledger-paper lines on
-  the cards, a spinning gold coin in the heading, and gold drawers.
-- **Education — Solo Leveling.** Blue palette, a rotating blue gate behind the
-timeline, glowing dots, and `LV. 01` to `LV. 03` labels.
-- **Projects — Tower of God.** Teal palette. Each project is a floor (`Floor 01`
-  to `Floor 03`), and on wide screens the cards step upward like climbing the
-  tower. The drawers turn teal.
-- **Skills — Nano Machine.** Lime palette, a dotted grid on each card, a scan
-  line that sweeps over each meter, and a small glowing core in the heading.
-- **Contact — Return of the Mount Hua Sect.** Rose palette, a plum branch SVG in
-  the corner, six falling petals behind the cards, and blossom marks on the
+- **Hero — deep space.** The base space theme: Star Stream, constellations,
+  and the floating code window with halo rings.
+- **About — gold estate.** Gold gradient title, ledger-paper lines on the cards,
+  a spinning gold coin, a floating blueprint window with growing towers, and
+  gold drawers.
+- **Education — violet aether.** Violet palette, a rotating rune wheel behind
+  the timeline, glowing dots, and `Stage 01` to `Stage 03` labels.
+- **Projects — forge.** Orange palette, rising embers behind the cards, spark
+  marks and `Forged 01` to `Forged 03` chips, and orange drawers.
+- **Skills — lime HUD.** Lime palette, a dotted grid on each card, a scan line
+  that sweeps over each meter, and a small glowing core in the heading.
+- **Contact — message crystal.** Silver-blue and gold, a floating orb with a
+  spinning ring and sparkle, gold corner brackets, and sparkle marks on the
   labels.
 - **Footer — Epilogue.** The closing line of the journey.
 
@@ -178,8 +198,8 @@ timeline, glowing dots, and `LV. 01` to `LV. 03` labels.
 - **Pseudo-elements (`::before`, `::after`):** corner brackets, the `+` key, the
   timeline line, the arrow markers.
 - **`@keyframes`:** float, halo, shoot, twinkle, pulse, fade-up, panel open,
-  meter growth, the top progress bar, coin spin, gate spin, scan sweep and petal
-  fall.
+  meter growth, the top progress bar, coin spin, gate spin, scan sweep, blueprint
+  float, ember rise and orb float.
 - **Scroll-linked animation (`animation-timeline`):** movement tied to the
   scroll position. The `@supports` check means browsers without this feature show
   the normal, static view.
@@ -199,8 +219,8 @@ a hero, then Episode 01 to 05 — About, Education, Projects, Skills and Contact
 As the visitor scrolls, CSS moves things: the top bar fills, the code window
 floats, the halo rings expand and the skill meters grow. The drawers open with a
 built-in HTML tag called `<details>`. One attribute, `name="projects"`, makes
-only one project drawer open at a time. Each section has its own manhwa world:
-Omniscient Reader's Viewpoint in the hero, The Greatest Estate Developer in
-About, Solo Leveling in Education, Tower of God in Projects, Nano Machine in
-Skills, and Return of the Mount Hua Sect in Contact. The page shows my skills in
-Python, HTML, CSS and AI Agents, and my work in AgriTech, robotics and voice AI."
+only one project drawer open at a time. Each section has its own look: deep space
+in the hero, a gold estate with a floating blueprint in About, a violet aether
+wheel in Education, a forge with rising embers in Projects, a lime HUD in Skills,
+and a floating message crystal in Contact. The page shows my skills in Python,
+HTML, CSS and AI Agents, and my work in AgriTech, robotics and voice AI."
