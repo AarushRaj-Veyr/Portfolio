@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio styles — B.V.M Aarush Raj (space theme)
+   Portfolio styles — B.V.M Aarush Raj (space theme, one manhwa world per section)
    --------------------------------------------------------------------------
    Contents (the same order as the parts in index.html)
    01. Variables
@@ -19,9 +19,10 @@
    15. Heading: Skills — Part 9
    16. Heading: Contact — Part 10
    17. Footer — Part 11
-   18. Keyframes (animations)
-   19. Responsive (smaller screens)
-   20. Reduced motion
+   18. Manhwa worlds (one story theme per section)
+   19. Keyframes (animations)
+   20. Responsive (smaller screens)
+   21. Reduced motion
    ========================================================================== */
 
 
@@ -150,6 +151,48 @@ a {
     rgba(125, 211, 252, 0.1) 75%,
     transparent 100%);
   filter: blur(30px);
+}
+
+/* A far ringed planet, bottom left. */
+.planet {
+  position: absolute;
+  left: 4%;
+  bottom: 7%;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.35), transparent 32%),
+    radial-gradient(circle at 60% 62%, #3b2a6e, #150f33 72%);
+  box-shadow: inset -1.2rem -0.9rem 2rem rgba(0, 0, 0, 0.55), 0 0 3rem rgba(129, 140, 248, 0.25);
+  opacity: 0.7;
+}
+
+/* The ring around the planet is one tilted ellipse. */
+.planet::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 185%;
+  height: 44%;
+  transform: translate(-50%, -50%) rotate(-22deg);
+  border-radius: 50%;
+  border: 2px solid rgba(251, 191, 36, 0.4);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+}
+
+/* A small crescent moon, top left. The inset shadow makes the crescent. */
+.moon {
+  position: absolute;
+  top: 12%;
+  left: 10%;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  box-shadow: inset -0.7rem 0.35rem 0 0 rgba(226, 232, 240, 0.55);
+  transform: rotate(-25deg);
+  opacity: 0.7;
 }
 
 /* Constellations: lines join the stars, and each star twinkles. */
@@ -361,6 +404,7 @@ a {
 .hero-text > *:nth-child(4) { animation-delay: 0.22s; }
 .hero-text > *:nth-child(5) { animation-delay: 0.28s; }
 .hero-text > *:nth-child(6) { animation-delay: 0.34s; }
+.hero-text > *:nth-child(7) { animation-delay: 0.4s; }
 
 /* Small mono note above the hero badge. */
 .hero-note {
@@ -423,8 +467,13 @@ a {
 
 .hero-bio {
   max-width: 34rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   color: var(--muted);
+}
+
+/* Story chip above the hero buttons */
+.hero-tags {
+  margin-bottom: 1.6rem;
 }
 
 .hero-buttons {
@@ -1242,6 +1291,7 @@ a {
 
 /* ==========================================================================
    17. FOOTER  (index.html Part 11)
+   Epilogue line at the top, then copyright left and links right.
    ========================================================================== */
 .footer {
   padding: 2rem 0;
@@ -1254,6 +1304,17 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+/* Closing line in gold mono text */
+.footer-epilogue {
+  margin-bottom: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold);
 }
 
 .footer p {
@@ -1279,7 +1340,495 @@ a {
 
 
 /* ==========================================================================
-   18. KEYFRAMES
+   18. MANHWA WORLDS — one story theme per section
+   Each section has a theme class, for example "theme-estate". The base space
+   look comes from Omniscient Reader's Viewpoint (ORV). The other sections
+   each take colours and small ornaments from one manhwa. All decoration is
+   CSS only.
+   ========================================================================== */
+
+/* Story chip: names the manhwa that inspires the section */
+.story-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.7rem;
+  border: 1px solid var(--story-line, var(--border));
+  border-radius: 999px;
+  background: rgba(12, 16, 34, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--story-text, var(--muted));
+  white-space: nowrap;
+}
+
+.story-tag::before {
+  content: "\2726"; /* four-point star */
+  color: var(--story-mark, var(--cyan));
+}
+
+/* Row that holds the episode label and the story chip */
+.section-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.section-label-row .section-label {
+  margin-bottom: 0;
+}
+
+/* One small colour set for the story chip in each world */
+.theme-orv    { --story-mark: #fbbf24; --story-text: #fde68a; --story-line: rgba(251, 191, 36, 0.35); }
+.theme-estate { --story-mark: #fbbf24; --story-text: #fde68a; --story-line: rgba(251, 191, 36, 0.35); }
+.theme-hunter { --story-mark: #60a5fa; --story-text: #bfdbfe; --story-line: rgba(96, 165, 250, 0.4); }
+.theme-tower  { --story-mark: #2dd4bf; --story-text: #99f6e4; --story-line: rgba(45, 212, 191, 0.4); }
+.theme-nano   { --story-mark: #a3e635; --story-text: #d9f99d; --story-line: rgba(163, 230, 53, 0.4); }
+.theme-plum   { --story-mark: #fb7185; --story-text: #fecdd3; --story-line: rgba(251, 113, 133, 0.4); }
+
+
+/* --- About: The Greatest Estate Developer (gold and ledger paper) --- */
+.theme-estate .section-label { color: var(--gold); }
+
+.theme-estate .card {
+  border-color: rgba(251, 191, 36, 0.26);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2.15rem, rgba(251, 191, 36, 0.06) 2.15rem calc(2.15rem + 1px)),
+    linear-gradient(180deg, rgba(32, 24, 8, 0.78), rgba(13, 12, 22, 0.88));
+}
+
+.theme-estate .card:hover {
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 26px rgba(251, 191, 36, 0.2);
+}
+
+.theme-estate .card::before,
+.theme-estate .card::after,
+.theme-estate .more-card::before,
+.theme-estate .more-card::after { border-color: var(--gold); }
+
+.theme-estate .card-num { color: var(--gold); }
+
+.theme-estate .more-card { border-color: rgba(251, 191, 36, 0.24); }
+.theme-estate .more-card:hover { border-color: rgba(251, 191, 36, 0.5); }
+
+.theme-estate .more-card summary {
+  border-color: rgba(251, 191, 36, 0.34);
+  background: linear-gradient(180deg, rgba(58, 42, 12, 0.85), rgba(20, 15, 8, 0.92));
+  color: #fcd34d;
+  box-shadow: inset 0 0 14px rgba(251, 191, 36, 0.08);
+}
+
+.theme-estate .more-card summary:hover {
+  border-color: rgba(251, 191, 36, 0.75);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.24), inset 0 0 16px rgba(251, 191, 36, 0.12);
+}
+
+.theme-estate .more-card summary:focus-visible { outline-color: var(--gold); }
+.theme-estate .win-tag { text-shadow: 0 0 10px rgba(251, 191, 36, 0.85); }
+
+.theme-estate .more-card summary::after {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.theme-estate .more-card[open] summary {
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #fef3c7;
+}
+
+.theme-estate .more-card[open] summary::after {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #1c1305;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+}
+
+.theme-estate .more-body {
+  border-color: rgba(251, 191, 36, 0.2);
+  border-left-color: var(--gold);
+  background: linear-gradient(180deg, rgba(34, 26, 8, 0.72), rgba(12, 10, 18, 0.88));
+  box-shadow: inset 0 0 28px rgba(251, 191, 36, 0.06);
+}
+
+/* Spinning gold coin in the About heading */
+.estate-coin {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  color: #78350f;
+  font-size: 1rem;
+  line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #fef3c7, #fbbf24 48%, #b45309 100%);
+  box-shadow: inset 0 0 0 3px rgba(120, 53, 15, 0.35), 0 0 24px rgba(251, 191, 36, 0.4);
+  animation: coin-spin 7s linear infinite;
+}
+
+
+/* --- Education: Solo Leveling (blue gate and level labels) --- */
+.theme-hunter {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-hunter .container {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-hunter .section-label { color: #93c5fd; }
+
+/* Blue dungeon gate behind the timeline */
+.hunter-gate {
+  position: absolute;
+  top: 14%;
+  right: 2%;
+  width: 17rem;
+  height: 17rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(96, 165, 250, 0.3);
+  box-shadow: 0 0 70px rgba(59, 130, 246, 0.18), inset 0 0 60px rgba(59, 130, 246, 0.12);
+  pointer-events: none;
+}
+
+.hunter-gate::before {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(96, 165, 250, 0.8);
+  border-right-color: rgba(129, 140, 248, 0.45);
+  animation: gate-spin 14s linear infinite;
+}
+
+.hunter-gate::after {
+  content: "";
+  position: absolute;
+  inset: 3.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.4), rgba(30, 58, 138, 0.12) 55%, transparent 72%);
+  animation: gate-pulse 4s ease-in-out infinite;
+}
+
+.theme-hunter .card {
+  border-color: rgba(96, 165, 250, 0.25);
+  background: linear-gradient(180deg, rgba(15, 27, 58, 0.8), rgba(8, 12, 28, 0.88));
+}
+
+.theme-hunter .card:hover {
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(96, 165, 250, 0.22);
+}
+
+.theme-hunter .card::before,
+.theme-hunter .card::after { border-color: #60a5fa; }
+
+.theme-hunter .timeline::before {
+  background: linear-gradient(180deg, #6366f1, rgba(96, 165, 250, 0.3) 50%, #60a5fa);
+}
+
+.theme-hunter .timeline-dot {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(96, 165, 250, 0.85);
+}
+
+.theme-hunter .timeline-item.current .timeline-dot {
+  border-color: #bfdbfe;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 22px rgba(147, 197, 253, 0.95);
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+
+.theme-hunter .timeline-item.current .edu-card {
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 0 32px rgba(59, 130, 246, 0.2);
+}
+
+.theme-hunter .edu-level { color: #93c5fd; }
+
+.theme-hunter .edu-step {
+  color: #bfdbfe;
+  letter-spacing: 0.16em;
+}
+
+.theme-hunter .badge-current {
+  background: linear-gradient(120deg, #60a5fa, #a5b4fc);
+  color: #081226;
+  box-shadow: 0 0 16px rgba(96, 165, 250, 0.55);
+}
+
+
+/* --- Projects: Tower of God (each project is a floor on the climb) --- */
+.theme-tower .section-label { color: #5eead4; }
+
+.theme-tower .card {
+  border-top: 2px solid rgba(45, 212, 191, 0.55);
+  background: linear-gradient(180deg, rgba(9, 32, 34, 0.78), rgba(7, 14, 24, 0.9));
+}
+
+.theme-tower .card:hover {
+  border-color: rgba(45, 212, 191, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(45, 212, 191, 0.22);
+}
+
+.theme-tower .card::before,
+.theme-tower .card::after { border-color: #2dd4bf; }
+
+/* Floor chip at the top of each project card */
+.theme-tower .floor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5eead4;
+}
+
+.theme-tower .floor-chip::before {
+  content: "\25B2"; /* small up arrow: the climb */
+  font-size: 0.55rem;
+}
+
+.theme-tower .hack-domain {
+  color: #99f6e4;
+  opacity: 0.8;
+}
+
+.theme-tower .hack-details { border-top-color: rgba(45, 212, 191, 0.18); }
+
+.theme-tower .hack-details summary {
+  border-color: rgba(45, 212, 191, 0.32);
+  background: linear-gradient(180deg, rgba(12, 48, 48, 0.85), rgba(7, 16, 26, 0.92));
+  color: #5eead4;
+}
+
+.theme-tower .hack-details summary:hover {
+  border-color: rgba(45, 212, 191, 0.75);
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.22), inset 0 0 16px rgba(45, 212, 191, 0.1);
+}
+
+.theme-tower .hack-details summary:focus-visible { outline-color: #2dd4bf; }
+.theme-tower .win-tag { text-shadow: 0 0 10px rgba(45, 212, 191, 0.85); }
+
+.theme-tower .hack-details summary::after {
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.08);
+}
+
+.theme-tower .hack-details[open] summary {
+  border-color: rgba(45, 212, 191, 0.65);
+  color: #ccfbf1;
+}
+
+.theme-tower .hack-details[open] summary::after {
+  border-color: #2dd4bf;
+  background: #2dd4bf;
+  color: #04211e;
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
+}
+
+.theme-tower .hack-details-body {
+  border-color: rgba(45, 212, 191, 0.2);
+  border-left-color: #2dd4bf;
+  background: linear-gradient(180deg, rgba(8, 30, 32, 0.72), rgba(6, 12, 22, 0.88));
+  box-shadow: inset 0 0 28px rgba(45, 212, 191, 0.06);
+}
+
+.theme-tower .hack-details-body h4 { color: #5eead4; }
+.theme-tower .hack-details-body li::before { color: #2dd4bf; }
+
+/* On wide screens each card sits one step higher than the last, like floors */
+@media (min-width: 1000px) {
+  .theme-tower .hack-card:nth-child(2) { margin-top: 1.7rem; }
+  .theme-tower .hack-card:nth-child(3) { margin-top: 3.4rem; }
+}
+
+
+/* --- Skills: Nano Machine (lime scan bars and a small core) --- */
+.theme-nano .section-label { color: #a3e635; }
+
+.theme-nano .card {
+  border-color: rgba(163, 230, 53, 0.26);
+  background:
+    radial-gradient(rgba(163, 230, 53, 0.12) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(180deg, rgba(13, 32, 22, 0.82), rgba(7, 13, 20, 0.9));
+}
+
+.theme-nano .card:hover {
+  border-color: rgba(163, 230, 53, 0.6);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(163, 230, 53, 0.2);
+}
+
+.theme-nano .card::before,
+.theme-nano .card::after { border-color: #a3e635; }
+
+.theme-nano .skill-value { color: #bef264; }
+
+.theme-nano .meter {
+  position: relative;
+  background: rgba(163, 230, 53, 0.12);
+}
+
+.theme-nano .meter-fill {
+  background: linear-gradient(90deg, #22d3ee, #a3e635);
+  box-shadow: 0 0 12px rgba(163, 230, 53, 0.35);
+}
+
+/* A soft scan line sweeps across each meter */
+.theme-nano .meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(217, 249, 157, 0.4) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: nano-sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.theme-nano .skill-tags li:hover {
+  border-color: #a3e635;
+  color: #bef264;
+  box-shadow: 0 0 14px rgba(163, 230, 53, 0.22);
+}
+
+/* Small nanite core in the Skills heading */
+.nano-core {
+  position: relative;
+  margin-left: auto;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ecfccb 0 18%, #a3e635 32%, rgba(34, 211, 238, 0.3) 56%, transparent 72%);
+  box-shadow: 0 0 22px rgba(163, 230, 53, 0.55);
+}
+
+.nano-core::before {
+  content: "";
+  position: absolute;
+  inset: -0.35rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(163, 230, 53, 0.55);
+  animation: gate-spin 9s linear infinite;
+}
+
+
+/* --- Contact: Return of the Mount Hua Sect (plum branch and petals) --- */
+.theme-plum {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-plum .container {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-plum .section-label { color: #fda4af; }
+.theme-plum .section-label-row { justify-content: center; }
+
+.theme-plum .section-title {
+  color: #ffe4e6;
+  text-shadow: 0 0 26px rgba(251, 113, 133, 0.25);
+}
+
+.theme-plum .contact-link {
+  border-color: rgba(251, 113, 133, 0.28);
+  background: linear-gradient(180deg, rgba(48, 16, 28, 0.7), rgba(14, 10, 22, 0.88));
+}
+
+.theme-plum .contact-link:hover {
+  border-color: #fb7185;
+  box-shadow: 0 0 24px rgba(251, 113, 133, 0.2);
+}
+
+.theme-plum .contact-link::before,
+.theme-plum .contact-link::after { border-color: #fb7185; }
+
+.theme-plum .contact-label { color: #fda4af; }
+
+.theme-plum .contact-label::before {
+  content: "\2740"; /* blossom mark */
+  margin-right: 0.4rem;
+  color: #fb7185;
+}
+
+.theme-plum .btn-primary {
+  background: linear-gradient(120deg, #fda4af, #fb7185);
+  color: #1f0a12;
+  box-shadow: 0 10px 30px rgba(251, 113, 133, 0.35);
+}
+
+.theme-plum .btn-primary:hover {
+  box-shadow: 0 14px 40px rgba(251, 113, 133, 0.5);
+}
+
+/* Falling petals: decorative only, behind the cards */
+.petal-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -2rem;
+  width: 0.7rem;
+  height: 0.55rem;
+  border-radius: 60% 40% 60% 40%;
+  background: linear-gradient(135deg, #fecdd3, #fb7185);
+  opacity: 0;
+  animation: petal-fall 9s linear infinite;
+}
+
+.petal:nth-child(1) { left: 8%;  animation-delay: 0s; }
+.petal:nth-child(2) { left: 24%; animation-delay: -3s;   animation-duration: 11s; }
+.petal:nth-child(3) { left: 41%; animation-delay: -6s;   animation-duration: 8s; }
+.petal:nth-child(4) { left: 62%; animation-delay: -1.5s; animation-duration: 12s; }
+.petal:nth-child(5) { left: 78%; animation-delay: -4.5s; }
+.petal:nth-child(6) { left: 92%; animation-delay: -7.5s; animation-duration: 10s; }
+
+/* Plum branch, top right of the Contact section */
+.plum-branch {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 0;
+  width: 15rem;
+  height: auto;
+  opacity: 0.75;
+  pointer-events: none;
+  transform-origin: 90% 10%;
+  animation: branch-sway 7s ease-in-out infinite alternate;
+}
+
+.plum-branch .branch {
+  fill: none;
+  stroke: rgba(251, 113, 133, 0.5);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.plum-branch .blossom circle { fill: rgba(253, 164, 175, 0.85); }
+.plum-branch .blossom-light circle { fill: rgba(254, 205, 211, 0.6); }
+.plum-branch .blossom-core,
+.plum-branch .blossom-light .blossom-core { fill: #fde68a; }
+.plum-branch .bud { fill: rgba(251, 113, 133, 0.6); }
+
+
+/* ==========================================================================
+   19. KEYFRAMES
    ========================================================================== */
 @keyframes pulse {
   0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
@@ -1333,9 +1882,47 @@ a {
   to   { background-position: 0 480px; }
 }
 
+/* Manhwa world animations */
+@keyframes coin-spin {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+@keyframes gate-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes gate-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50%      { opacity: 1;    transform: scale(1.04); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 12px rgba(147, 197, 253, 0.8); }
+  50%      { box-shadow: 0 0 0 4px var(--bg), 0 0 26px rgba(191, 219, 254, 1); }
+}
+
+@keyframes nano-sweep {
+  0%   { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+@keyframes petal-fall {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.8; }
+  85%  { opacity: 0.7; }
+  100% { transform: translate3d(-4rem, 44rem, 0) rotate(320deg); opacity: 0; }
+}
+
+@keyframes branch-sway {
+  from { transform: rotate(-1.5deg); }
+  to   { transform: rotate(1.5deg); }
+}
+
 
 /* ==========================================================================
-   19. RESPONSIVE — rules for smaller screens
+   20. RESPONSIVE — rules for smaller screens
    ========================================================================== */
 @media (max-width: 900px) {
   .hero-note {
@@ -1366,6 +1953,20 @@ a {
   .section {
     padding: 4rem 0;
   }
+
+  .hunter-gate {
+    width: 13rem;
+    height: 13rem;
+    right: -3rem;
+    top: 1.5rem;
+    opacity: 0.5;
+  }
+
+  .plum-branch {
+    width: 11rem;
+    right: -1rem;
+    opacity: 0.45;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1386,6 +1987,29 @@ a {
   .code-body {
     font-size: 0.68rem;
   }
+
+  .planet {
+    width: 5rem;
+    height: 5rem;
+    opacity: 0.5;
+  }
+
+  .moon {
+    width: 2.2rem;
+    height: 2.2rem;
+    opacity: 0.55;
+  }
+
+  .hunter-gate {
+    width: 11rem;
+    height: 11rem;
+    right: -3.5rem;
+    opacity: 0.4;
+  }
+
+  .plum-branch {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1396,7 +2020,7 @@ a {
 
 
 /* ==========================================================================
-   20. REDUCED MOTION — stop animations when the user turns them off
+   21. REDUCED MOTION — stop animations when the user turns them off
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {

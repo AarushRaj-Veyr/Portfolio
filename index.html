@@ -7,15 +7,15 @@
 
        PART 1  HEAD .............. title, fonts and stylesheet link
        PART 2  PAGE TOP BAR ...... scroll progress bar (decorative)
-       PART 3  SPACE BACKGROUND .. nebula, star stream, constellations (decorative)
+       PART 3  SPACE BACKGROUND .. nebula, star stream, constellations, planet, moon
        PART 4  HEADING: Navigation bar
-       PART 5  HEADING: Hero (name, role, intro and floating code window)
-       PART 6  HEADING: About ("A builder who learns by doing")
-       PART 7  HEADING: Education ("Education timeline")
-       PART 8  HEADING: Projects ("Things I have built")
-       PART 9  HEADING: Skills ("Skills and tools")
-       PART 10 HEADING: Contact ("Let's build something together")
-       PART 11 FOOTER
+       PART 5  HEADING: Hero — world of Omniscient Reader's Viewpoint
+       PART 6  HEADING: About — world of The Greatest Estate Developer
+       PART 7  HEADING: Education — world of Solo Leveling
+       PART 8  HEADING: Projects — world of Tower of God
+       PART 9  HEADING: Skills — world of Nano Machine
+       PART 10 HEADING: Contact — world of Return of the Mount Hua Sect
+       PART 11 FOOTER (Epilogue)
 
      Each block names the HTML classes it uses. The styles for each block live
      in styles.css under the same part name and number.
@@ -55,13 +55,18 @@
   <div class="progress-bar" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       PART 3 — SPACE BACKGROUND
-       Fixed layer behind the whole page: nebula glow, star stream, three
-       constellations and drifting stars. Decorative only.
-       Classes: .space-bg, .star-stream, .bg-constellations, .c-bright
-       ======================================================================== -->
+            PART 3 — SPACE BACKGROUND
+     Fixed layer behind the whole page: nebula glow, star stream, drifting
+     stars, three constellations, a ringed planet and a small moon.
+     World: Omniscient Reader's Viewpoint (Star Stream and constellations).
+     Decorative only.
+     Classes: .space-bg, .star-stream, .planet, .moon,
+              .bg-constellations, .c-bright
+     ======================================================================== -->
   <div class="space-bg" aria-hidden="true">
     <div class="star-stream"></div>
+    <div class="planet"></div>
+    <div class="moon"></div>
 
     <!-- Constellations: thin lines join stars that twinkle -->
     <svg class="bg-constellations" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -149,17 +154,19 @@
 
     <!-- ======================================================================
          PART 5 — HEADING: HERO
+         World: Omniscient Reader's Viewpoint (Star Stream, gold/cyan space).
          Visible heading: "B.V.M Aarush Raj"
-         Left: intro text and two buttons.
+         Left: intro text, two buttons and a story chip.
          Right: a floating code window on halo rings (the moving element).
-         Classes: .hero, .hero-grid, .hero-text, .hero-note, .note-mark,
-                  .hero-badge, .dot, .gradient-text, .hero-tagline, .hero-bio,
+         Classes: .hero, .theme-orv, .hero-grid, .hero-text, .hero-note,
+                  .note-mark, .hero-badge, .dot, .gradient-text,
+                  .hero-tagline, .hero-bio, .hero-tags, .story-tag,
                   .hero-buttons, .btn, .btn-primary, .btn-secondary,
                   .hero-visual, .star-stage, .halo, .halo-2, .code-float,
                   .code-window, .code-bar, .code-dot, .code-file,
                   .code-body, .tok-key, .tok-fn, .tok-name, .shooting-star
          ====================================================================== -->
-    <section id="top" class="hero">
+    <section id="top" class="hero theme-orv">
       <div class="container hero-grid">
 
         <div class="hero-text">
@@ -175,6 +182,10 @@
             I build things at the intersection of technology, AI and creative problem-solving.
             Always learning, always shipping.
           </p>
+
+          <div class="hero-tags">
+            <span class="story-tag">Omniscient Reader's Viewpoint</span>
+          </div>
 
           <div class="hero-buttons">
             <a href="#hackathons" class="btn btn-primary">View my work</a>
@@ -211,18 +222,24 @@
 
     <!-- ======================================================================
          PART 6 — HEADING: ABOUT
+         World: The Greatest Estate Developer (gold coin and ledger paper).
          Visible heading: "A builder who learns by doing"
          Left: short intro and one collapsible drawer.
          Right: three focus cards.
-         Classes: .section-head, .section-label, .section-title, .section-lead,
+         Classes: .theme-estate, .section-label-row, .story-tag, .estate-coin,
+                  .section-head, .section-label, .section-title, .section-lead,
                   .about-grid, .about-text, .more-card, .win-tag, .win-text,
                   .more-body, .focus-cards, .card, .card-num
          ====================================================================== -->
-    <section id="about" class="section">
+    <section id="about" class="section theme-estate">
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#9672; Episode 01 — About</p>
+          <div class="section-label-row">
+            <p class="section-label">&#9672; Episode 01 — About</p>
+            <span class="story-tag">The Greatest Estate Developer</span>
+            <span class="estate-coin" aria-hidden="true">&#10022;</span>
+          </div>
           <h2 class="section-title">A builder who learns by doing</h2>
           <p class="section-lead">
             I turn ideas into working systems — from a simple concept to a product that solves a real problem.
@@ -283,16 +300,22 @@
 
     <!-- ======================================================================
          PART 7 — HEADING: EDUCATION
+         World: Solo Leveling (blue gate and level labels).
          Visible heading: "Education timeline"
          Three steps on a vertical line. The last step is marked "Current".
-         Classes: .timeline, .timeline-item, .timeline-dot, .edu-card,
+         Classes: .theme-hunter, .hunter-gate, .section-label-row, .story-tag,
+                  .timeline, .timeline-item, .timeline-dot, .edu-card,
                   .edu-meta, .edu-level, .edu-step, .edu-school, .badge-current
          ====================================================================== -->
-    <section id="education" class="section">
+    <section id="education" class="section theme-hunter">
+      <span class="hunter-gate" aria-hidden="true"></span>
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#9672; Episode 02 — Education</p>
+          <div class="section-label-row">
+            <p class="section-label">&#9672; Episode 02 — Education</p>
+            <span class="story-tag">Solo Leveling</span>
+          </div>
           <h2 class="section-title">Education timeline</h2>
         </header>
 
@@ -303,7 +326,7 @@
             <article class="card edu-card">
               <div class="edu-meta">
                 <span class="edu-level">Class 10th</span>
-                <span class="edu-step">Step 01</span>
+                <span class="edu-step">LV. 01</span>
               </div>
               <h3 class="edu-school">B.S.R.K.V</h3>
             </article>
@@ -314,7 +337,7 @@
             <article class="card edu-card">
               <div class="edu-meta">
                 <span class="edu-level">Class 12th</span>
-                <span class="edu-step">Step 02</span>
+                <span class="edu-step">LV. 02</span>
               </div>
               <h3 class="edu-school">Nine Education</h3>
             </article>
@@ -338,17 +361,22 @@
 
     <!-- ======================================================================
          PART 8 — HEADING: PROJECTS
+         World: Tower of God (each project is a floor on the climb).
          Visible heading: "Things I have built"
          Three project cards. Each card has a collapsible drawer for the role.
          All three drawers share name="projects", so only one opens at a time.
-         Classes: .hack-grid, .hack-card, .hack-top, .tag, .tag-gold, .tag-cyan,
+         Classes: .theme-tower, .section-label-row, .story-tag, .floor-chip,
+                  .hack-grid, .hack-card, .hack-top, .tag, .tag-gold, .tag-cyan,
                   .hack-domain, .hack-details, .hack-details-body
          ====================================================================== -->
-    <section id="hackathons" class="section">
+    <section id="hackathons" class="section theme-tower">
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#9672; Episode 03 — Projects and hackathons</p>
+          <div class="section-label-row">
+            <p class="section-label">&#9672; Episode 03 — Projects and hackathons</p>
+            <span class="story-tag">Tower of God</span>
+          </div>
           <h2 class="section-title">Things I have built</h2>
         </header>
 
@@ -357,6 +385,7 @@
           <!-- Project 1: Hacktoberfest — Laabhsetu -->
           <article class="card hack-card reveal">
             <div class="hack-top">
+              <span class="floor-chip">Floor 01</span>
               <span class="tag tag-gold">Hacktoberfest</span>
               <span class="hack-domain">AgriTech · Web</span>
             </div>
@@ -381,6 +410,7 @@
           <!-- Project 2: Smart India Hackathon — ResQLink -->
           <article class="card hack-card reveal">
             <div class="hack-top">
+              <span class="floor-chip">Floor 02</span>
               <span class="tag tag-gold">Smart India Hackathon</span>
               <span class="hack-domain">Robotics · AI</span>
             </div>
@@ -406,6 +436,7 @@
           <!-- Project 3: Scaler x Wispr Flow — CareRelay -->
           <article class="card hack-card reveal">
             <div class="hack-top">
+              <span class="floor-chip">Floor 03</span>
               <span class="tag tag-cyan">Scaler × Wispr Flow</span>
               <span class="hack-domain">HealthTech · Voice</span>
             </div>
@@ -437,17 +468,23 @@
 
     <!-- ======================================================================
          PART 9 — HEADING: SKILLS
+         World: Nano Machine (lime scan bars and a small core).
          Visible heading: "Skills and tools"
          Four skill cards with meters, then a row of skill tags.
-         Classes: .skills-grid, .skill-card, .skill-top, .skill-name,
+         Classes: .theme-nano, .nano-core, .section-label-row, .story-tag,
+                  .skills-grid, .skill-card, .skill-top, .skill-name,
                   .skill-value, .meter, .meter-fill, .fill-python, .fill-html,
                   .fill-css, .fill-agents, .skill-caption, .skill-tags
          ====================================================================== -->
-    <section id="skills" class="section">
+    <section id="skills" class="section theme-nano">
       <div class="container">
 
         <header class="section-head">
-          <p class="section-label">&#9672; Episode 04 — Skills</p>
+          <div class="section-label-row">
+            <p class="section-label">&#9672; Episode 04 — Skills</p>
+            <span class="story-tag">Nano Machine</span>
+            <span class="nano-core" aria-hidden="true"></span>
+          </div>
           <h2 class="section-title">Skills and tools</h2>
         </header>
 
@@ -515,16 +552,69 @@
 
     <!-- ======================================================================
          PART 10 — HEADING: CONTACT
+         World: Return of the Mount Hua Sect (plum branch and falling petals).
          Visible heading: "Let's build something together"
          Four contact cards (email, phone, GitHub, LinkedIn) and one button.
-         Classes: .contact, .contact-links, .contact-link, .contact-label,
-                  .contact-value, .contact-cta
+         Classes: .theme-plum, .petal-field, .petal, .plum-branch, .branch,
+                  .blossom, .blossom-light, .blossom-core, .bud,
+                  .section-label-row, .story-tag, .contact, .contact-links,
+                  .contact-link, .contact-label, .contact-value, .contact-cta
          ====================================================================== -->
-    <section id="contact" class="section">
+    <section id="contact" class="section theme-plum">
+      <div class="petal-field" aria-hidden="true">
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+      </div>
+      <svg class="plum-branch" viewBox="0 0 260 200" aria-hidden="true">
+        <path class="branch" d="M252 12 C206 48 176 74 132 108 C100 134 66 156 18 190" />
+        <path class="branch" d="M168 80 C138 62 106 52 68 48" />
+        <path class="branch" d="M124 118 C150 132 170 152 182 182" />
+        <g class="blossom">
+          <circle cx="132" cy="104" r="7" />
+          <circle cx="120" cy="98" r="7" />
+          <circle cx="123" cy="112" r="7" />
+          <circle cx="139" cy="114" r="7" />
+          <circle cx="144" cy="99" r="7" />
+          <circle cx="132" cy="106" r="3" class="blossom-core" />
+        </g>
+        <g class="blossom">
+          <circle cx="68" cy="48" r="6" />
+          <circle cx="57" cy="43" r="6" />
+          <circle cx="60" cy="56" r="6" />
+          <circle cx="75" cy="57" r="6" />
+          <circle cx="79" cy="44" r="6" />
+          <circle cx="67" cy="50" r="2.5" class="blossom-core" />
+        </g>
+        <g class="blossom blossom-light">
+          <circle cx="184" cy="178" r="6" />
+          <circle cx="173" cy="173" r="6" />
+          <circle cx="176" cy="186" r="6" />
+          <circle cx="191" cy="187" r="6" />
+          <circle cx="195" cy="174" r="6" />
+          <circle cx="183" cy="180" r="2.5" class="blossom-core" />
+        </g>
+        <g class="blossom blossom-light">
+          <circle cx="226" cy="52" r="5" />
+          <circle cx="217" cy="48" r="5" />
+          <circle cx="219" cy="59" r="5" />
+          <circle cx="232" cy="60" r="5" />
+          <circle cx="235" cy="49" r="5" />
+          <circle cx="225" cy="54" r="2" class="blossom-core" />
+        </g>
+        <circle class="bud" cx="96" cy="130" r="3.5" />
+        <circle class="bud" cx="202" cy="98" r="3" />
+      </svg>
       <div class="container contact">
 
         <header class="section-head">
-          <p class="section-label">&#9672; Episode 05 — Contact</p>
+          <div class="section-label-row">
+            <p class="section-label">&#9672; Episode 05 — Contact</p>
+            <span class="story-tag">Return of the Mount Hua Sect</span>
+          </div>
           <h2 class="section-title">Let's build something together</h2>
           <p class="section-lead">
             Open to internships, hackathon teams and collaborations in AI, robotics and web development.
@@ -567,10 +657,13 @@
 
   <!-- ========================================================================
        PART 11 — FOOTER
-       Copyright line on the left, three links on the right.
-       Classes: .footer, .footer-inner, .footer-links
+       Epilogue line, copyright on the left, three links on the right.
+       Classes: .footer, .footer-epilogue, .footer-inner, .footer-links
        ======================================================================== -->
   <footer class="footer">
+    <div class="container">
+      <p class="footer-epilogue">&#9672; Epilogue — the story continues</p>
+    </div>
     <div class="container footer-inner">
       <p>© 2026 B.V.M Aarush Raj. Built with HTML and CSS, no JavaScript.</p>
       <div class="footer-links">
