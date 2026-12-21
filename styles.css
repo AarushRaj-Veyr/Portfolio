@@ -1601,93 +1601,252 @@ a {
 }
 
 
-/* --- Education: aether theme (violet rune wheel and growth stages) --- */
-.theme-aether {
+/* --- Education: violet time-loop theme (glowing stopwatch and stages) --- */
+.theme-chrono {
   position: relative;
   overflow: hidden;
 }
 
-.theme-aether .container {
+.theme-chrono .container {
   position: relative;
   z-index: 1;
 }
 
-.theme-aether .section-label { color: #d8b4fe; }
+.theme-chrono .section-label { color: #d8b4fe; }
 
-/* Violet aether wheel behind the timeline */
-.aether-wheel {
+/* Violet stopwatch: every tick is a second chance.
+   The second hand turns with "time-tick". On hover the watch glows and the
+   second hand spins backwards with "time-rewind". All with CSS only. */
+.time-stopwatch {
+  position: relative;
+  width: 12rem;
+  height: 12.1rem;
+}
+
+/* Gold crown and ring at the top */
+.tm-crown {
   position: absolute;
-  top: 14%;
-  right: 2%;
-  width: 17rem;
-  height: 17rem;
+  top: 0.9rem;
+  left: 50%;
+  width: 2.4rem;
+  height: 1rem;
+  transform: translateX(-50%);
+  border-radius: 0.3rem 0.3rem 0.15rem 0.15rem;
+  background: linear-gradient(180deg, #fef3c7, #fbbf24 55%, #b45309);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.55), inset 0 -2px 4px rgba(120, 53, 15, 0.5);
+}
+
+.tm-crown::before {
+  content: "";
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  width: 1.4rem;
+  height: 0.8rem;
+  transform: translateX(-50%);
+  border: 0.26rem solid #fbbf24;
   border-radius: 50%;
-  border: 1px dashed rgba(192, 132, 252, 0.35);
-  box-shadow: 0 0 70px rgba(168, 85, 247, 0.2), inset 0 0 60px rgba(168, 85, 247, 0.14);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+}
+
+/* Gold side button */
+.tm-button {
+  position: absolute;
+  top: 2.35rem;
+  right: 0.1rem;
+  width: 2rem;
+  height: 0.8rem;
+  transform: rotate(40deg);
+  border-radius: 0.3rem;
+  background: linear-gradient(180deg, #fde68a, #f59e0b 60%, #92400e);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+/* Violet metal case and dark glass face */
+.tm-case {
+  position: absolute;
+  top: 2.35rem;
+  left: 50%;
+  display: block;
+  width: 9.3rem;
+  height: 9.3rem;
+  padding: 0.5rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #f0abfc, #c084fc 20%, #7c3aed 45%, #3b0764 62%, #a855f7 80%, #f0abfc);
+  box-shadow: 0 0 36px rgba(168, 85, 247, 0.45), 0 14px 26px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.tm-case::after {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 32% 20%, rgba(255, 255, 255, 0.26), transparent 44%);
   pointer-events: none;
 }
 
-.aether-wheel::before {
-  content: "";
-  position: absolute;
-  inset: 1rem;
+.tm-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
-  border: 2px solid transparent;
-  border-top-color: rgba(192, 132, 252, 0.85);
-  border-right-color: rgba(240, 171, 252, 0.45);
-  animation: gate-spin 14s linear infinite;
+  border: 1px solid rgba(240, 171, 252, 0.4);
+  background: radial-gradient(circle at 35% 28%, #371a66, #1a0d33 56%, #0b0716 100%);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), inset 0 0 26px rgba(192, 132, 252, 0.25);
+  overflow: hidden;
 }
 
-.aether-wheel::after {
-  content: "";
+/* Twelve violet tick marks with four gold hour marks, drawn with conic gradients */
+.tm-ticks {
   position: absolute;
-  inset: 3.4rem;
+  inset: 0.3rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.45), rgba(88, 28, 135, 0.14) 55%, transparent 72%);
-  animation: gate-pulse 4s ease-in-out infinite;
+  background:
+    repeating-conic-gradient(from -3deg, #fde68a 0deg 6deg, transparent 6deg 90deg),
+    repeating-conic-gradient(from -1.5deg, rgba(216, 180, 254, 0.85) 0deg 3deg, transparent 3deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 68%, #000 69% 100%);
+  mask: radial-gradient(circle, transparent 0 68%, #000 69% 100%);
 }
 
-.theme-aether .card {
+/* Three hands: gold hour, violet minute and glowing gold second */
+.tm-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  display: block;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+  z-index: 1;
+}
+
+.tm-hour {
+  width: 0.3rem;
+  height: 2.35rem;
+  margin-left: -0.15rem;
+  background: linear-gradient(180deg, #fef3c7, #fbbf24);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+  transform: rotate(300deg);
+}
+
+.tm-minute {
+  width: 0.22rem;
+  height: 3.15rem;
+  margin-left: -0.11rem;
+  background: linear-gradient(180deg, #f5d0fe, #c084fc);
+  box-shadow: 0 0 8px rgba(192, 132, 252, 0.6);
+  transform: rotate(60deg);
+}
+
+.tm-second {
+  width: 0.1rem;
+  height: 3.6rem;
+  margin-left: -0.05rem;
+  background: linear-gradient(180deg, #fef3c7, #fb923c);
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.8);
+  animation: time-tick 12s linear infinite;
+}
+
+.tm-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.62rem;
+  height: 0.62rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fef3c7, #fbbf24 55%, #b45309);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+  z-index: 2;
+}
+
+/* Hover: the watch glows and the second hand rewinds, like time turning back */
+.time-stopwatch:hover .tm-case {
+  filter: brightness(1.12);
+  box-shadow: 0 0 48px rgba(192, 132, 252, 0.7), 0 14px 26px rgba(0, 0, 0, 0.55);
+}
+
+.time-stopwatch:hover .tm-second { animation: time-rewind 1.6s linear infinite; }
+
+/* Violet sparks around the watch */
+.tm-spark {
+  position: absolute;
+  color: #f0abfc;
+  font-size: 0.85rem;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(240, 171, 252, 0.9);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.tm-spark::before { content: "\2726"; }
+
+.tms-1 { top: 0.1rem; left: -0.5rem; }
+.tms-2 { top: 4rem; right: -0.9rem; font-size: 0.65rem; animation-delay: 0.9s; }
+.tms-3 { bottom: 0.6rem; left: -0.2rem; font-size: 0.6rem; animation-delay: 1.7s; }
+
+/* On desktop the stopwatch floats at the right of the Education heading. */
+@media (min-width: 901px) {
+  .theme-chrono .section-head {
+    position: relative;
+    padding-right: 15rem;
+  }
+
+  .theme-chrono .time-stopwatch {
+    position: absolute;
+    top: 0;
+    right: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .theme-chrono .time-stopwatch {
+    margin: 1.1rem auto 0;
+  }
+}
+
+.theme-chrono .card {
   border-color: rgba(192, 132, 252, 0.26);
   background: linear-gradient(180deg, rgba(31, 18, 58, 0.82), rgba(10, 10, 26, 0.9));
 }
 
-.theme-aether .card:hover {
+.theme-chrono .card:hover {
   border-color: rgba(192, 132, 252, 0.65);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(192, 132, 252, 0.24);
 }
 
-.theme-aether .card::before,
-.theme-aether .card::after { border-color: #c084fc; }
+.theme-chrono .card::before,
+.theme-chrono .card::after { border-color: #c084fc; }
 
-.theme-aether .timeline::before {
+.theme-chrono .timeline::before {
   background: linear-gradient(180deg, #a855f7, rgba(192, 132, 252, 0.3) 50%, #f0abfc);
 }
 
-.theme-aether .timeline-dot {
+.theme-chrono .timeline-dot {
   border-color: #c084fc;
   box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(192, 132, 252, 0.85);
 }
 
-.theme-aether .timeline-item.current .timeline-dot {
+.theme-chrono .timeline-item.current .timeline-dot {
   border-color: #f5d0fe;
   box-shadow: 0 0 0 4px var(--bg), 0 0 22px rgba(240, 171, 252, 0.95);
   animation: dot-pulse 2s ease-in-out infinite;
 }
 
-.theme-aether .timeline-item.current .edu-card {
+.theme-chrono .timeline-item.current .edu-card {
   border-color: rgba(192, 132, 252, 0.55);
   box-shadow: 0 0 32px rgba(168, 85, 247, 0.22);
 }
 
-.theme-aether .edu-level { color: #d8b4fe; }
+.theme-chrono .edu-level { color: #d8b4fe; }
 
-.theme-aether .edu-step {
+.theme-chrono .edu-step {
   color: #f0abfc;
   letter-spacing: 0.16em;
 }
 
-.theme-aether .badge-current {
+.theme-chrono .badge-current {
   background: linear-gradient(120deg, #c084fc, #f0abfc);
   color: #1e0a33;
   box-shadow: 0 0 16px rgba(192, 132, 252, 0.55);
@@ -1887,6 +2046,204 @@ a {
   animation: gate-spin 9s linear infinite;
 }
 
+/* Floating status window: the interactive ornament of the Skills heading.
+   It floats with the "hud-float" keyframe and a scan line sweeps down it.
+   On hover the bars surge, the glow grows and the status dot beats faster.
+   All with CSS only. */
+.status-window {
+  position: relative;
+  width: 14rem;
+  padding: 0.85rem 0.95rem 0.9rem;
+  border: 1px solid rgba(163, 230, 53, 0.45);
+  border-radius: 0.55rem;
+  background:
+    linear-gradient(rgba(163, 230, 53, 0.06) 1px, transparent 1px) 0 0 / 100% 0.9rem,
+    linear-gradient(180deg, rgba(10, 30, 20, 0.92), rgba(6, 12, 18, 0.95));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 26px rgba(163, 230, 53, 0.16), inset 0 0 22px rgba(163, 230, 53, 0.05);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  animation: hud-float 6s ease-in-out infinite;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sw-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(163, 230, 53, 0.22);
+}
+
+.sw-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #a3e635;
+  box-shadow: 0 0 8px rgba(163, 230, 53, 0.9);
+  animation: sw-pulse 1.8s ease-in-out infinite;
+}
+
+.sw-title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d9f99d;
+}
+
+.sw-live {
+  margin-left: auto;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+
+.sw-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sw-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sw-label {
+  width: 5.7rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #bef264;
+}
+
+.sw-track {
+  flex: 1;
+  height: 0.38rem;
+  border-radius: 999px;
+  background: rgba(163, 230, 53, 0.14);
+  overflow: hidden;
+}
+
+.sw-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22d3ee, #a3e635);
+  box-shadow: 0 0 10px rgba(163, 230, 53, 0.5);
+  transform-origin: left;
+  transform: scaleX(0.55);
+  transition: transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.sw-fill-1 { width: 74%; }
+.sw-fill-2 { width: 58%; }
+.sw-fill-3 { width: 66%; }
+
+.sw-up {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding: 0.36rem 0.6rem;
+  border: 1px solid rgba(163, 230, 53, 0.35);
+  border-radius: 999px;
+  background: rgba(163, 230, 53, 0.08);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d9f99d;
+  text-shadow: 0 0 10px rgba(163, 230, 53, 0.5);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.sw-up-mark {
+  font-size: 0.6rem;
+  color: #a3e635;
+  animation: sw-arrow 1.6s ease-in-out infinite;
+}
+
+/* Scan line overlay: a full-size clipped layer with a moving light band */
+.sw-scan {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sw-scan::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 0;
+  right: 0;
+  height: 2.2rem;
+  background: linear-gradient(180deg, transparent, rgba(163, 230, 53, 0.18) 45%, rgba(217, 249, 157, 0.4) 50%, rgba(163, 230, 53, 0.18) 55%, transparent);
+  animation: hud-scan 4.2s linear infinite;
+}
+
+/* Lime sparks at the corners of the window */
+.hud-spark {
+  position: absolute;
+  color: #d9f99d;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(217, 249, 157, 0.9);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.hud-spark::before { content: "\2726"; }
+
+.hs-1 { top: -0.5rem; right: -0.4rem; }
+.hs-2 { bottom: 0.5rem; left: -0.7rem; font-size: 0.65rem; animation-delay: 1.1s; }
+
+/* Hover: the window glows, the bars surge and the dot beats faster */
+.status-window:hover {
+  border-color: rgba(163, 230, 53, 0.85);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 34px rgba(163, 230, 53, 0.4), inset 0 0 26px rgba(163, 230, 53, 0.1);
+}
+
+.status-window:hover .sw-fill { transform: scaleX(1); }
+
+.status-window:hover .sw-dot { animation: sw-pulse 0.7s ease-in-out infinite; }
+
+.status-window:hover .sw-up {
+  border-color: #a3e635;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(163, 230, 53, 0.28));
+  box-shadow: 0 0 18px rgba(163, 230, 53, 0.35);
+  color: #f7fee7;
+}
+
+/* On desktop the status window floats at the right of the Skills heading. */
+@media (min-width: 901px) {
+  .theme-nano .section-head {
+    position: relative;
+    padding-right: 16.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .theme-nano .status-window {
+    position: absolute;
+    top: -0.2rem;
+    right: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .theme-nano .status-window {
+    margin: 1.1rem auto 0;
+  }
+}
+
 
 /* --- Contact: crystal theme (floating message orb, silver-blue and gold) --- */
 .theme-crystal { position: relative; }
@@ -2043,9 +2400,36 @@ a {
   to   { transform: rotate(360deg); }
 }
 
-@keyframes gate-pulse {
-  0%, 100% { opacity: 0.55; transform: scale(0.96); }
-  50%      { opacity: 1;    transform: scale(1.04); }
+/* The Education stopwatch second hand ticks forward, and rewinds on hover. */
+@keyframes time-tick {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes time-rewind {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* The Skills status window floats and its scan line sweeps down. */
+@keyframes hud-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -8px; }
+}
+
+@keyframes hud-scan {
+  0%   { top: -30%; }
+  100% { top: 115%; }
+}
+
+@keyframes sw-pulse {
+  0%, 100% { opacity: 0.55; box-shadow: 0 0 6px rgba(163, 230, 53, 0.6); }
+  50%      { opacity: 1;    box-shadow: 0 0 14px rgba(163, 230, 53, 1); }
+}
+
+@keyframes sw-arrow {
+  0%, 100% { transform: translateY(0); opacity: 0.75; }
+  50%      { transform: translateY(-2px); opacity: 1; }
 }
 
 @keyframes dot-pulse {
@@ -2130,13 +2514,6 @@ a {
     padding: 4rem 0;
   }
 
-  .aether-wheel {
-    width: 13rem;
-    height: 13rem;
-    right: -3rem;
-    top: 1.5rem;
-    opacity: 0.5;
-  }
 }
 
 @media (max-width: 860px) {
@@ -2170,12 +2547,6 @@ a {
     opacity: 0.55;
   }
 
-  .aether-wheel {
-    width: 11rem;
-    height: 11rem;
-    right: -3.5rem;
-    opacity: 0.4;
-  }
 }
 
 @media (max-width: 480px) {

@@ -338,20 +338,40 @@
 
     <!-- ======================================================================
          PART 7 — HEADING: EDUCATION
-         Theme: violet aether journey (rune wheel and growth stages).
+         Theme: violet time loop (glowing stopwatch and growth stages).
          Visible heading: "Education timeline"
          Three steps on a vertical line. The last step is marked "Current".
-         Classes: .theme-aether, .aether-wheel,
+         Classes: .theme-chrono, .time-stopwatch, .tm-crown, .tm-button,
+                  .tm-case, .tm-face, .tm-ticks, .tm-hand, .tm-hour,
+                  .tm-minute, .tm-second, .tm-pin, .tm-spark,
+                  .tms-1, .tms-2, .tms-3,
                   .timeline, .timeline-item, .timeline-dot, .edu-card,
                   .edu-meta, .edu-level, .edu-step, .edu-school, .badge-current
          ====================================================================== -->
-    <section id="education" class="section theme-aether">
-      <span class="aether-wheel" aria-hidden="true"></span>
+    <section id="education" class="section theme-chrono">
       <div class="container">
 
         <header class="section-head">
           <p class="section-label">&#9672; Episode 02 — Education</p>
           <h2 class="section-title">Education timeline</h2>
+
+          <!-- Decorative violet stopwatch: every tick is a second chance -->
+          <div class="time-stopwatch" aria-hidden="true">
+            <span class="tm-crown"></span>
+            <span class="tm-button"></span>
+            <span class="tm-case">
+              <span class="tm-face">
+                <span class="tm-ticks"></span>
+                <span class="tm-hand tm-hour"></span>
+                <span class="tm-hand tm-minute"></span>
+                <span class="tm-hand tm-second"></span>
+                <span class="tm-pin"></span>
+              </span>
+            </span>
+            <span class="tm-spark tms-1"></span>
+            <span class="tm-spark tms-2"></span>
+            <span class="tm-spark tms-3"></span>
+          </div>
         </header>
 
         <ol class="timeline">
@@ -508,10 +528,14 @@
 
     <!-- ======================================================================
          PART 9 — HEADING: SKILLS
-         Theme: lime HUD (scan bars, dot grid and a small core).
+         Theme: lime system HUD (status window, scan bars, dot grid and core).
          Visible heading: "Skills and tools"
          Four skill cards with meters, then a row of skill tags.
          Classes: .theme-nano, .nano-core, .section-label-row,
+                  .status-window, .sw-head, .sw-dot, .sw-title, .sw-live,
+                  .sw-rows, .sw-row, .sw-label, .sw-track, .sw-fill,
+                  .sw-fill-1, .sw-fill-2, .sw-fill-3, .sw-scan, .sw-up,
+                  .sw-up-mark, .hud-spark, .hs-1, .hs-2,
                   .skills-grid, .skill-card, .skill-top, .skill-name,
                   .skill-value, .meter, .meter-fill, .fill-python, .fill-html,
                   .fill-css, .fill-agents, .skill-caption, .skill-tags
@@ -525,6 +549,33 @@
             <span class="nano-core" aria-hidden="true"></span>
           </div>
           <h2 class="section-title">Skills and tools</h2>
+
+          <!-- Decorative floating status window: the interactive ornament of Skills -->
+          <div class="status-window" aria-hidden="true">
+            <div class="sw-head">
+              <span class="sw-dot"></span>
+              <span class="sw-title">system // status</span>
+              <span class="sw-live">online</span>
+            </div>
+            <div class="sw-rows">
+              <div class="sw-row">
+                <span class="sw-label">curiosity</span>
+                <span class="sw-track"><span class="sw-fill sw-fill-1"></span></span>
+              </div>
+              <div class="sw-row">
+                <span class="sw-label">consistency</span>
+                <span class="sw-track"><span class="sw-fill sw-fill-2"></span></span>
+              </div>
+              <div class="sw-row">
+                <span class="sw-label">craft</span>
+                <span class="sw-track"><span class="sw-fill sw-fill-3"></span></span>
+              </div>
+            </div>
+            <div class="sw-up"><span class="sw-up-mark">&#9650;</span> level up unlocked</div>
+            <span class="sw-scan"></span>
+            <span class="hud-spark hs-1"></span>
+            <span class="hud-spark hs-2"></span>
+          </div>
         </header>
 
         <div class="skills-grid">

@@ -95,20 +95,26 @@ JavaScript.
 - **Skills shown:** Forward Deployed Engineering, Zero-to-One Products,
   robotics and drones.
 
-## Stop 4 — Part 7: Education timeline (the violet aether theme)
+## Stop 4 — Part 7: Education timeline (the violet time-loop theme)
 
 An ordered list `<ol class="timeline">` holds three steps: Class 10th at B.S.R.K.V,
 Class 12th at Nine Education, and B.Tech CSE 1st Year at NST. Each step is a
 growth stage, marked `Stage 01` to `Stage 03`.
 
-- The section uses a violet palette. A rotating rune wheel (`.aether-wheel`)
-  glows behind the timeline; its outer ring spins and its centre pulses.
+- The section uses a violet palette and a glowing stopwatch (`.time-stopwatch`).
+  It stands for second chances: like a hero who returns to the past to begin
+  again, each stage is a new chance to learn. The gold-trimmed watch has a crown,
+  a side button, twelve tick marks, four gold hour marks and three hands. The
+  second hand turns with `@keyframes time-tick`.
+- On hover the watch glows brighter and the second hand spins backwards fast
+  with `@keyframes time-rewind`, like time turning back.
 - The vertical line is drawn by `.timeline::before`.
 - Each dot is `.timeline-dot`, placed on the line with `position: absolute`.
 - The last step has the class `current`, which gives a violet glow, a pulsing
   dot and the "Current" badge.
 
-- **CSS-only parts:** rotating wheel, pulsing centre, gradient timeline, pulse.
+- **CSS-only parts:** stopwatch drawn with gradients and conic ticks, spinning
+  hands, hover rewind, gradient timeline, pulse.
 - **Skills shown:** clean content structure, CSS positioning, clear visual story.
 
 ## Stop 5 — Part 8: Projects and hackathons
@@ -135,7 +141,14 @@ each line are made with `li::before`.
   Planning and AI Agents (ResQLink), Voice AI Workflows and Rapid Prototyping
   (CareRelay), team collaboration and requirements-to-features thinking.
 
-## Stop 6 — Part 9: Skills and tools
+## Stop 6 — Part 9: Skills and tools (the lime system HUD theme)
+
+The section uses a lime system HUD, like the status windows in stories where a
+hidden system turns daily training into visible growth. In the heading floats a
+status window (`.status-window`) with a header line, three trait bars (curiosity,
+consistency, craft) and a "level up unlocked" pill. It floats with `@keyframes
+hud-float`, and a scan line sweeps down it with `@keyframes hud-scan`. On hover
+the window glows, the bars surge to full and the status dot beats faster.
 
 Four cards show skill meters: Python 60%, HTML 30%, CSS 25%, AI Agents 30%.
 
@@ -147,7 +160,8 @@ Below the cards, eight tags list more skills: Drone Swarm Planning, Forward
 Deployed Engineering, Rapid Prototyping, AgriTech Analytics, Voice AI Workflows,
 Python Scripting, Web Development and Zero-to-One Product.
 
-- **CSS-only parts:** meter widths, scroll-driven bar growth, tag hover glow.
+- **CSS-only parts:** floating status window, hover bar surge, scan line, meter
+  widths, scroll-driven bar growth, tag hover glow.
 - **Skills shown:** Python, HTML, CSS, AI Agents and all eight tags.
 
 ## Last stop — Part 10: Contact (the crystal theme)
@@ -182,12 +196,13 @@ story names; the themes are shown through colours and ornaments only.
 - **About — gold estate.** Gold gradient title, ledger-paper lines on the cards,
   a spinning gold coin, a floating jigsaw puzzle that snaps together on hover,
   and gold drawers.
-- **Education — violet aether.** Violet palette, a rotating rune wheel behind
-  the timeline, glowing dots, and `Stage 01` to `Stage 03` labels.
+- **Education — violet time loop.** Violet palette, a glowing stopwatch with a
+  rewind hover, glowing dots, and `Stage 01` to `Stage 03` labels.
 - **Projects — forge.** Orange palette, rising embers behind the cards, spark
   marks and `Forged 01` to `Forged 03` chips, and orange drawers.
-- **Skills — lime HUD.** Lime palette, a dotted grid on each card, a scan line
-  that sweeps over each meter, and a small glowing core in the heading.
+- **Skills — lime system HUD.** Lime palette, a floating status window with
+  rising bars and a level-up toast, a dotted grid on each card, a scan line that
+  sweeps over each meter, and a small glowing core in the heading.
 - **Contact — message crystal.** Silver-blue and gold, a floating orb with a
   spinning ring and sparkle, gold corner brackets, and sparkle marks on the
   labels.
@@ -203,7 +218,8 @@ story names; the themes are shown through colours and ornaments only.
   timeline line, the arrow markers.
 - **`@keyframes`:** float, halo, shoot, twinkle, pulse, fade-up, panel open,
   meter growth, the top progress bar, coin spin, gate spin, scan sweep, puzzle
-  float, piece drift, slot glow, cursor blink, ember rise and orb float.
+  float, piece drift, slot glow, cursor blink, time tick, time rewind, HUD
+  float, HUD scan, status pulse, level-up arrow, ember rise and orb float.
 - **Fonts:** Unbounded for headings, Sora for body text, Chakra Petch for labels,
   chips and code.
 - **Scroll-linked animation (`animation-timeline`):** movement tied to the
@@ -226,7 +242,8 @@ As the visitor scrolls, CSS moves things: the top bar fills, the code window
 floats, the halo rings expand and the skill meters grow. The drawers open with a
 built-in HTML tag called `<details>`. One attribute, `name="projects"`, makes
 only one project drawer open at a time. Each section has its own look: deep space
-in the hero, a gold estate with a floating jigsaw puzzle in About, a violet aether
-wheel in Education, a forge with rising embers in Projects, a lime HUD in Skills,
-and a floating message crystal in Contact. The page shows my skills in Python,
+in the hero, a gold estate with a floating jigsaw puzzle in About, a violet
+stopwatch that rewinds on hover in Education, a forge with rising embers in
+Projects, a lime system HUD with a floating status window in Skills, and a
+floating message crystal in Contact. The page shows my skills in Python,
 HTML, CSS and AI Agents, and my work in AgriTech, robotics and voice AI."
