@@ -70,12 +70,15 @@ moving element of the page. It is built in layers:
 ## Stop 3 — Part 6: About (the gold estate theme)
 
 The section uses a gold theme: a gold gradient title, ledger-paper lines on the
-cards, a spinning gold coin in the heading, and a floating stack of gold coins.
+cards, a spinning gold coin in the heading, and a floating gold jigsaw puzzle.
 
-The coin stack (`.coin-stack`) is the interactive ornament of this section, like
-the code window in the hero. It floats with `@keyframes stack-float`. Three
-columns of coins are drawn with a repeating gold gradient, with twinkling sparks
-around them. On hover the stack glows brighter and each column grows taller.
+The puzzle (`.build-puzzle`) is the interactive ornament of this section, like
+the code window in the hero. It floats with `@keyframes puzzle-float`. Four
+jigsaw pieces are drawn with SVG paths and gold gradients. Three pieces rest in
+place; the fourth drifts above its dashed slot and the sparks twinkle. Under
+the puzzle sits a status line: "I'm building something" with a blinking cursor.
+On hover the loose piece snaps into its slot with a small bounce, and the whole
+puzzle glows brighter.
 
 On the left: a short intro and one collapsible drawer. The drawer uses the HTML
 tags `<details>` and `<summary>`. The browser opens and closes it; there is no
@@ -87,8 +90,8 @@ JavaScript.
 - On the right: three focus cards — Autonomous Drone Systems, Forward Deployed
   Engineering, Zero-to-One Products.
 
-- **CSS-only parts:** float animation, hover lift and growth, open/close drawer,
-  rotating key, hover glow on cards.
+- **CSS-only parts:** float animation, snap-in puzzle piece, blinking cursor,
+  open/close drawer, rotating key, hover glow on cards.
 - **Skills shown:** Forward Deployed Engineering, Zero-to-One Products,
   robotics and drones.
 
@@ -177,8 +180,8 @@ story names; the themes are shown through colours and ornaments only.
 - **Hero — deep space.** The base space theme: Star Stream, constellations,
   and the floating code window with halo rings.
 - **About — gold estate.** Gold gradient title, ledger-paper lines on the cards,
-  a spinning gold coin, a floating coin stack with growing columns, and gold
-  drawers.
+  a spinning gold coin, a floating jigsaw puzzle that snaps together on hover,
+  and gold drawers.
 - **Education — violet aether.** Violet palette, a rotating rune wheel behind
   the timeline, glowing dots, and `Stage 01` to `Stage 03` labels.
 - **Projects — forge.** Orange palette, rising embers behind the cards, spark
@@ -199,8 +202,8 @@ story names; the themes are shown through colours and ornaments only.
 - **Pseudo-elements (`::before`, `::after`):** corner brackets, the `+` key, the
   timeline line, the arrow markers.
 - **`@keyframes`:** float, halo, shoot, twinkle, pulse, fade-up, panel open,
-  meter growth, the top progress bar, coin spin, gate spin, scan sweep, coin
-  stack float, ember rise and orb float.
+  meter growth, the top progress bar, coin spin, gate spin, scan sweep, puzzle
+  float, piece drift, slot glow, cursor blink, ember rise and orb float.
 - **Fonts:** Unbounded for headings, Sora for body text, Chakra Petch for labels,
   chips and code.
 - **Scroll-linked animation (`animation-timeline`):** movement tied to the
@@ -223,7 +226,7 @@ As the visitor scrolls, CSS moves things: the top bar fills, the code window
 floats, the halo rings expand and the skill meters grow. The drawers open with a
 built-in HTML tag called `<details>`. One attribute, `name="projects"`, makes
 only one project drawer open at a time. Each section has its own look: deep space
-in the hero, a gold estate with a floating coin stack in About, a violet aether
+in the hero, a gold estate with a floating jigsaw puzzle in About, a violet aether
 wheel in Education, a forge with rising embers in Projects, a lime HUD in Skills,
 and a floating message crystal in Contact. The page shows my skills in Python,
 HTML, CSS and AI Agents, and my work in AgriTech, robotics and voice AI."

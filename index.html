@@ -218,13 +218,14 @@
 
     <!-- ======================================================================
          PART 6 — HEADING: ABOUT
-         Theme: gold estate (ledger paper, spinning coin, floating coin stack).
+         Theme: gold estate (ledger paper, spinning coin, floating jigsaw puzzle).
          Visible heading: "A builder who learns by doing"
          Left: short intro and one collapsible drawer.
          Right: three focus cards.
          Classes: .theme-estate, .section-label-row, .estate-coin,
-                  .coin-stack, .coin-col, .coin-col-1, .coin-col-2, .coin-col-3,
-                  .coin-spark, .spark-1, .spark-2, .spark-3,
+                  .build-puzzle, .puzzle-art, .pz-slot, .pz-piece, .pz-float,
+                  .pz-piece-2, .pz-spark, .pzs-1, .pzs-2, .pzs-3, .pzs-4,
+                  .pz-caption, .pz-cursor,
                   .section-head, .section-label, .section-title, .section-lead,
                   .about-grid, .about-text, .more-card, .win-tag, .win-text,
                   .more-body, .focus-cards, .card, .card-num
@@ -242,14 +243,44 @@
             I turn ideas into working systems — from a simple concept to a product that solves a real problem.
           </p>
 
-          <!-- Decorative floating coin stack: the moving ornament of About -->
-          <div class="coin-stack" aria-hidden="true">
-            <span class="coin-col coin-col-1"></span>
-            <span class="coin-col coin-col-2"></span>
-            <span class="coin-col coin-col-3"></span>
-            <span class="coin-spark spark-1"></span>
-            <span class="coin-spark spark-2"></span>
-            <span class="coin-spark spark-3"></span>
+          <!-- Decorative floating jigsaw puzzle: the interactive ornament of About -->
+          <div class="build-puzzle" aria-hidden="true">
+            <svg class="puzzle-art" viewBox="0 0 200 180" focusable="false">
+              <defs>
+                <linearGradient id="pz-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fef3c7"/>
+                  <stop offset="0.35" stop-color="#fcd34d"/>
+                  <stop offset="0.7" stop-color="#f59e0b"/>
+                  <stop offset="1" stop-color="#b45309"/>
+                </linearGradient>
+                <linearGradient id="pz-gold-bright" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fffbeb"/>
+                  <stop offset="0.4" stop-color="#fde68a"/>
+                  <stop offset="0.75" stop-color="#fbbf24"/>
+                  <stop offset="1" stop-color="#d97706"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Dashed outline of the open slot for the loose piece -->
+              <path class="pz-slot" d="M100 16 H178 V90 H152 C152 108 126 108 126 90 H100 V64 C117 64 117 40 100 40 Z"/>
+
+              <!-- Three placed pieces: top-left, bottom-left, bottom-right -->
+              <path class="pz-piece" fill="url(#pz-gold)" d="M22 16 H100 V40 C116 40 116 64 100 64 V90 H74 C74 72 48 72 48 90 H22 Z"/>
+              <path class="pz-piece" fill="url(#pz-gold-bright)" d="M22 90 H48 C48 74 74 74 74 90 H100 V114 C116 114 116 138 100 138 V164 H22 Z"/>
+              <path class="pz-piece" fill="url(#pz-gold)" d="M100 90 H126 C126 110 152 110 152 90 H178 V164 H100 V138 C117 138 117 114 100 114 Z"/>
+
+              <!-- Loose piece: top-right. It drifts near the slot and snaps in on hover -->
+              <g class="pz-float">
+                <path class="pz-piece pz-piece-2" fill="url(#pz-gold-bright)" d="M100 16 H178 V90 H152 C152 108 126 108 126 90 H100 V64 C117 64 117 40 100 40 Z"/>
+              </g>
+            </svg>
+
+            <span class="pz-spark pzs-1"></span>
+            <span class="pz-spark pzs-2"></span>
+            <span class="pz-spark pzs-3"></span>
+            <span class="pz-spark pzs-4"></span>
+
+            <p class="pz-caption">I&rsquo;m building something<span class="pz-cursor"></span></p>
           </div>
         </header>
 
